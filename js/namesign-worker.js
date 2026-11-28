@@ -17,7 +17,7 @@ async function next() {
     const t = Date.now();
     const r = SieName.design({ text: m.text, font: m.font, width: m.width, stock: m.stock, bar: m.bar });
     out = { id: m.id, ok: r.ok, errors: r.errors, notes: r.notes, ms: Date.now() - t };
-    if (r.geom) Object.assign(out, { d: SieName.pathD(r), width: r.width, height: r.height, cap: r.capHeight });
+    if (r.geom) Object.assign(out, { d: SieName.pathD(r), width: r.width, height: r.height, cap: r.capHeight, hanger: r.hanger || null });
     if (r.ok && m.dxf) out.dxf = SieName.makeDXF(r);
   } catch (err) {
     out = { id: m.id, ok: false, errors: ["Something went wrong building the preview. Try again."], notes: [], debug: String(err && err.message || err) };

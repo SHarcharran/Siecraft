@@ -10,6 +10,9 @@ const STOCK = {
   "1/4": { label: '1/4" Baltic birch', toolDia: 0.125, minWidth: 0.22 },
   "1/2": { label: '1/2" Baltic birch', toolDia: 0.125, minWidth: 0.24 },
   "3/4": { label: '3/4" birch',        toolDia: 0.25,  minWidth: 0.34 },
+  // Christmas ornaments (Nov 28, 2026): 3 mm basswood ply on the xTool D1 Pro laser. Kerf ~0.006in, so almost no corner rounding.
+  // minWidth 0.08in = thinnest part that survives handling in 3 mm ply; minCap smaller because ornaments are seen up close.
+  "laser3": { label: '1/8" basswood (laser)', toolDia: 0.006, minWidth: 0.08, minCap: 0.38, hanger: true },
 };
 const RULES = {
   flatten_tol: 0.002,     // curve chord error (in)
@@ -127,7 +130,37 @@ function thinWorst(g, w) {
   return Math.max(0, ...polysOf(g.difference(opened)).map(p => p.getArea()));
 }
 
-/* design({text, font, width, stock, bar, fontMeta}) -> {ok, errors, notes, geom, width, height}
+// Ornament hanging loop: a ring fused to the top of the name, right above its balance point (centroid),
+// so the ornament hangs level instead of tipping.
+function circleGeom(cx, cy, r) { return GF.createPoint(C(cx, cy)).buffer(r, 16); }
+function addHanger(geom, width, minW) {
+  const R = 0.17, r = 0.075;            // outer radius / hole radius (0.15in hole fits twine or ribbon)
+  if (R - r < minW) return null;
+  const [x0, , x1] = bounds(geom);
+  const mx = geom.getCentroid().getX();
+  // try spots nearest the balance point first, then a little to each side
+  const offs = [0]; for (let k = 1; k <= 8; k++) offs.push(k * 0.045, -k * 0.045);
+  for (const dx of offs) {
+    const x = mx + dx;
+    if (x < x0 + 0.1 || x > x1 - 0.1) continue;
+    const strip = geom.intersection(polygon([[x - 0.03, -100], [x + 0.03, -100], [x + 0.03, 100], [x - 0.03, 100]]));
+    if (strip.isEmpty()) continue;
+    const top = bounds(strip)[3];
+    for (let lift = 0; lift <= 0.36; lift += 0.03) {
+      const cy = top + R + 0.02 + lift;           // ring sits on top of the letter, joined by a short stem
+      const hole = circleGeom(x, cy, r);
+      if (hole.buffer(0.03).intersects(geom)) continue;      // keep wood around the hole
+      let g = union([geom, circleGeom(x, cy, R),
+        polygon([[x - minW * 0.7, top - 0.05], [x + minW * 0.7, top - 0.05], [x + minW * 0.7, cy], [x - minW * 0.7, cy]])]);
+      g = g.difference(hole);
+      const ps = polysOf(g).sort((a, b) => b.getArea() - a.getArea());
+      if (ps.length === 1) return { geom: ps[0], x, top: cy + R };
+    }
+  }
+  return null;
+}
+
+/* design({text, font, width, stock, bar, hanger, fontMeta}) -> {ok, errors, notes, geom, width, height}
    fontMeta: {tracking (em), connected (bool), bar (bool default for font)} */
 function design(o) {
   initGeo();
@@ -183,10 +216,22 @@ function design(o) {
   const width = gx1 - gx0, height = gy1 - gy0;
   if (polysOf(geom).length !== 1) errors.push("The sign isn't one connected piece.");
   if (height > RULES.max_height) errors.push(`At this width the sign would be ${height.toFixed(1)}in tall, more than our 23in machine limit.`);
-  if (capIn < RULES.min_cap_height) errors.push(`Capital letters would only be ${capIn.toFixed(2)}in tall. Pick a bigger size or a shorter name.`);
+  const minCap = stock.minCap || RULES.min_cap_height;
+  let hanger = null;
+  if (capIn < minCap) errors.push(`Capital letters would only be ${capIn.toFixed(2)}in tall. Pick a bigger size or a shorter name.`);
+  if ((o.hanger != null ? o.hanger : stock.hanger) && errors.length === 0) {
+    const hg = addHanger(geom, width, minW);
+    if (hg) { geom = hg.geom; hanger = hg; notes.push("Hanging loop added at the top for the ribbon."); }
+    else errors.push("There's no safe spot for the hanging loop. Try another font or a shorter name.");
+  }
+  [gx0, gy0, gx1, gy1] = bounds(geom);
+  geom = affine(geom, 1, 0, 0, 1, -gx0, -gy0);
+  const width2 = gx1 - gx0, height2 = gy1 - gy0;
+  // loop position in SVG coordinates (y down from the top), for drawing the ribbon
+  const hangerPt = hanger ? { x: hanger.x - gx0, y: height2 - (hanger.top - gy0) } : null;
   const holes = polysOf(geom).reduce((n, p) => n + p.getNumInteriorRing(), 0);
   if (grow > 0) notes.push(`Strokes thickened ${(grow * 2).toFixed(2)}in so thin parts won't snap.`);
-  return { ok: errors.length === 0, errors, notes, geom, width, height, capHeight: capIn, holes, stock: o.stock, toolDia: stock.toolDia };
+  return { ok: errors.length === 0, errors, notes, geom, width: width2, height: height2, capHeight: capIn, hanger: hangerPt, holes, stock: o.stock, toolDia: stock.toolDia };
 }
 
 // ------------------------------------------------------------ output

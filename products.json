@@ -298,5 +298,93 @@
         "bar": true
       }
     ]
+  },
+  "ornamentName": {
+    "_readme": "Name cut-out ornament builder (/ornament-name). Laser-cut from 1/8in (3 mm) basswood on the xTool D1 Pro; engine stock 'laser3' (min stroke 0.08in, hanging loop added at the balance point). Fonts limited to ones that pass the strength test without heavy thickening (Nov 28, 2026). Starter prices: Steve to confirm.",
+    "visible": true,
+    "name": "Name Cut-Out Ornament",
+    "maxChars": 12,
+    "stock": "laser3",
+    "sizes": [
+      {
+        "width": 3.5,
+        "price": 18,
+        "label": "Classic"
+      },
+      {
+        "width": 4.5,
+        "price": 22,
+        "label": "Large"
+      }
+    ],
+    "paint": 3,
+    "ship": 5,
+    "finishes": [
+      {
+        "id": "natural",
+        "label": "Natural wood",
+        "hex": "#e3c393",
+        "paint": false
+      },
+      {
+        "id": "white",
+        "label": "Snow white",
+        "hex": "#f3f0e8",
+        "paint": true
+      },
+      {
+        "id": "red",
+        "label": "Christmas red",
+        "hex": "#b3261e",
+        "paint": true
+      },
+      {
+        "id": "green",
+        "label": "Pine green",
+        "hex": "#2f5d3a",
+        "paint": true
+      },
+      {
+        "id": "gold",
+        "label": "Gold",
+        "hex": "#c7a046",
+        "paint": true
+      }
+    ],
+    "fonts": [
+      "pacifico",
+      "grandhotel",
+      "yellowtail",
+      "titan",
+      "alfaslab"
+    ]
+  },
+  "ornamentMonogram": {
+    "_readme": "Monogram ornament builder (/ornament-monogram). 3in round, 1/8in basswood, laser-engraved, cut with a hanging hole. Starter price: Steve to confirm.",
+    "visible": true,
+    "name": "Monogram Ornament",
+    "diameter": 3,
+    "price": 20,
+    "ship": 5,
+    "layouts": [
+      {
+        "id": "classic",
+        "label": "Classic"
+      },
+      {
+        "id": "family",
+        "label": "Family"
+      }
+    ],
+    "scripts": [
+      "grandhotel",
+      "pacifico",
+      "yellowtail"
+    ]
+  },
+  "ornaments": {
+    "_readme": "Ornaments hub (/ornaments). Order deadline shown on the pages.",
+    "orderBy": "Dec 15",
+    "rush": "After Dec 15, text us first: (321) 364-3719"
   }
 }
