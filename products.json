@@ -386,5 +386,188 @@
     "_readme": "Ornaments hub (/ornaments). Order deadline shown on the pages.",
     "orderBy": "Dec 15",
     "rush": "After Dec 15, text us first: (321) 364-3719"
+  },
+  "christmasLine": {
+    "_readme": "Template ornaments from the SieCraft Christmas Line (command center, Nov 10). Shapes: js/christmas-line-shapes.json (one piece + sheet positions, inches). Customer fills the text; the page fits it into the template's engrave box. Prices from the Christmas Line sheet; Steve to confirm.",
+    "visible": true,
+    "ship": 5,
+    "templates": [
+      {
+        "id": "house",
+        "name": "First Christmas in Our New Home",
+        "short": "New Home",
+        "price": 15,
+        "blurb": "House-shaped ornament with the family name and year.",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Family name",
+            "def": "The Smiths",
+            "max": 18
+          },
+          {
+            "key": "year",
+            "label": "Year",
+            "def": "2026",
+            "max": 4
+          }
+        ],
+        "lines": [
+          {
+            "text": "OUR FIRST CHRISTMAS",
+            "font": "cinzelb",
+            "h": 0.16
+          },
+          {
+            "key": "name",
+            "font": "script",
+            "h": 0.5
+          },
+          {
+            "key": "year",
+            "font": "cinzel",
+            "h": 0.17
+          }
+        ]
+      },
+      {
+        "id": "snowflake",
+        "name": "Snowflake Ornament",
+        "short": "Snowflake",
+        "price": 12,
+        "priceWithName": 15,
+        "blurb": "Cut snowflake with the year, or a name and year, in the center.",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Name (optional, +$3)",
+            "def": "Ava",
+            "max": 9,
+            "optional": true
+          },
+          {
+            "key": "year",
+            "label": "Year",
+            "def": "2026",
+            "max": 4
+          }
+        ],
+        "lines": [
+          {
+            "key": "name",
+            "font": "script",
+            "h": 0.6
+          },
+          {
+            "key": "year",
+            "font": "cinzel",
+            "h": 0.26
+          }
+        ],
+        "linesNoName": [
+          {
+            "key": "year",
+            "font": "cinzelb",
+            "h": 0.62
+          }
+        ]
+      },
+      {
+        "id": "santakey",
+        "name": "Santa's Magic Key",
+        "short": "Santa Key",
+        "price": 14,
+        "blurb": "For homes without a chimney. Family name on the key.",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Family name",
+            "def": "The Smiths",
+            "max": 16
+          }
+        ],
+        "lines": [
+          {
+            "text": "SANTA'S MAGIC KEY",
+            "font": "cinzelb",
+            "h": 0.2
+          },
+          {
+            "key": "name",
+            "font": "script",
+            "h": 0.48
+          },
+          {
+            "text": "NORTH POLE",
+            "font": "cinzel",
+            "h": 0.13
+          }
+        ]
+      },
+      {
+        "id": "gifttags",
+        "name": "Reusable Gift Tags",
+        "short": "Gift Tags",
+        "multi": true,
+        "packs": [
+          {
+            "n": 6,
+            "price": 14
+          },
+          {
+            "n": 12,
+            "price": 24
+          }
+        ],
+        "blurb": "Wooden name tags for presents, reused every year.",
+        "fields": [
+          {
+            "key": "names",
+            "label": "Names, one per line",
+            "def": "Mom\nDad\nEmma\nNoah\nGrandma\nGrandpa",
+            "max": 14
+          }
+        ],
+        "lines": [
+          {
+            "key": "name",
+            "font": "script",
+            "h": 0.72
+          }
+        ]
+      },
+      {
+        "id": "glasstags",
+        "name": "Wine Glass Name Tags",
+        "short": "Glass Tags",
+        "multi": true,
+        "packs": [
+          {
+            "n": 6,
+            "price": 16
+          },
+          {
+            "n": 12,
+            "price": 28
+          }
+        ],
+        "blurb": "Slip-on tags so nobody loses their glass at the party.",
+        "fields": [
+          {
+            "key": "names",
+            "label": "Names, one per line",
+            "def": "Mom\nDad\nAunt Jo\nMike\nSara\nLeo",
+            "max": 10
+          }
+        ],
+        "lines": [
+          {
+            "key": "name",
+            "font": "script",
+            "h": 0.85
+          }
+        ]
+      }
+    ]
   }
 }
