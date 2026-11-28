@@ -503,7 +503,8 @@
             "font": "cinzel",
             "h": 0.13
           }
-        ]
+        ],
+        "border": true
       },
       {
         "id": "gifttags",
