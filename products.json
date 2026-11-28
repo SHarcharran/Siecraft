@@ -428,7 +428,8 @@
             "font": "cinzel",
             "h": 0.17
           }
-        ]
+        ],
+        "border": true
       },
       {
         "id": "snowflake",
@@ -534,39 +535,8 @@
             "font": "script",
             "h": 0.72
           }
-        ]
-      },
-      {
-        "id": "glasstags",
-        "name": "Wine Glass Name Tags",
-        "short": "Glass Tags",
-        "multi": true,
-        "packs": [
-          {
-            "n": 6,
-            "price": 16
-          },
-          {
-            "n": 12,
-            "price": 28
-          }
         ],
-        "blurb": "Slip-on tags so nobody loses their glass at the party.",
-        "fields": [
-          {
-            "key": "names",
-            "label": "Names, one per line",
-            "def": "Mom\nDad\nAunt Jo\nMike\nSara\nLeo",
-            "max": 10
-          }
-        ],
-        "lines": [
-          {
-            "key": "name",
-            "font": "script",
-            "h": 0.85
-          }
-        ]
+        "border": true
       }
     ]
   }

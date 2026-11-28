@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Christmas Line Ornaments: Personalize Live | SieCraft Orlando</title>
-<meta name="description" content="Personalize SieCraft Christmas Line designs live: New Home ornament, snowflake, Santa's magic key, gift tags and wine glass tags. Laser-cut in Orlando, FL.">
+<meta name="description" content="Personalize SieCraft Christmas Line designs live: New Home ornament, snowflake, Santa's magic key, and gift tags. Laser-cut in Orlando, FL.">
 <link rel="canonical" href="https://siecraft.com/christmas-line">
 <meta property="og:title" content="SieCraft Christmas Line · personalize live">
 <meta property="og:description" content="Pick a design, add the names, see exactly what we'll laser-cut.">
@@ -160,8 +160,8 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style>
-.tpls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-@media(max-width:620px){.tpls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+
 .tpl{background:#0b0b12;border:1px solid #2a2a3c;border-radius:14px;padding:8px 6px;cursor:pointer;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .tpl svg{height:46px;width:auto}
 .tpl span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
@@ -347,7 +347,7 @@ function compose(t,v,ox=0,oy=0){
 function names(){return String(vals.names||'').split('\n').map(x=>x.trim()).filter(Boolean)}
 function price(){const t=tpl();if(t.multi)return t.packs[st.pack].price;if(t.priceWithName&&String(vals.name||'').trim())return t.priceWithName;return t.price}
 function shiftD(d,ox,oy){return d.replace(/(-?\d*\.?\d+),(-?\d*\.?\d+)/g,(m,a,b)=>(+a+ox).toFixed(4)+','+(+b+oy).toFixed(4))}
-function piece(t,ox,oy,v){const s=SHAPES[t.id];return {cut:shiftD(s.d,ox,oy),holes:s.holes.map(h=>[h[0]+ox,h[1]+oy,h[2]]),eng:compose(t,v,ox,oy)}}
+function piece(t,ox,oy,v){const s=SHAPES[t.id];return {cut:shiftD(s.d,ox,oy),holes:s.holes.map(h=>[h[0]+ox,h[1]+oy,h[2]]),eng:compose(t,v,ox,oy),brd:s.border?shiftD(s.border,ox,oy):''}}
 
 function render(){
   if(!FONT.cinzel)return;
@@ -372,11 +372,11 @@ function render(){
     pieces=[piece(t,0,0,vals)];W=s.w;H=s.h;
   }
   out={pieces,W,H};
-  const burn='#4a2a14', m=0.15, rib=t.id==='glasstags'?0:0.9;
+  const burn='#4a2a14', m=0.15, rib=0.9;
   let svg=`<svg viewBox="${-m} ${-m-rib} ${W+2*m} ${H+2*m+rib}" role="img" aria-label="Preview of ${esc(t.name)}"><defs><radialGradient id="wd" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f0d6a8"/><stop offset="1" stop-color="#d9b47f"/></radialGradient></defs>`;
   for(const p of pieces){const holes=p.holes.map(h=>`M${(h[0]-h[2]).toFixed(4)} ${h[1]}a${h[2]} ${h[2]} 0 1 0 ${2*h[2]} 0a${h[2]} ${h[2]} 0 1 0 ${-2*h[2]} 0Z`).join('');
     if(rib&&p.holes[0]){const h=p.holes[0];svg+=`<path d="M${h[0]} ${h[1]-rib-0.4} C${h[0]-0.1} ${h[1]-0.6} ${h[0]+0.1} ${h[1]-0.3} ${h[0]} ${h[1]}" fill="none" stroke="#b3261e" stroke-width="0.04" stroke-linecap="round"/>`}
-    svg+=`<path d="${p.cut}${holes}" fill="#8a6038" fill-rule="evenodd" transform="translate(0.03 0.05)"/><path d="${p.cut}${holes}" fill="url(#wd)" stroke="#b98c57" stroke-width="0.01" fill-rule="evenodd"/><path d="${p.eng}" fill="${burn}"/>`}
+    svg+=`<path d="${p.cut}${holes}" fill="#8a6038" fill-rule="evenodd" transform="translate(0.03 0.05)"/><path d="${p.cut}${holes}" fill="url(#wd)" stroke="#b98c57" stroke-width="0.01" fill-rule="evenodd"/><path d="${p.eng}" fill="${burn}"/>${p.brd?`<path d="${p.brd}" fill="${burn}" fill-rule="evenodd"/>`:''}`}
   svg+='</svg>';$('#sign').innerHTML=svg;
   if(t.multi&&t.packs[st.pack].n>6)msgs([{info:`Preview shows the first 6 of ${t.packs[st.pack].n} tags.`},...errs.map(e=>({err:e}))]);else msgs(errs.map(e=>({err:e})));
   const ok=!errs.length;hud(ok?'LASER-READY ✓':'NEEDS A CHANGE',ok?'ok':'bad');
@@ -420,7 +420,7 @@ $('#dl-svg').onclick=()=>{const t=tpl(),s=SHAPES[t.id];let ps=[],W,H;
   if(t.multi){const list=names().slice(0,t.packs[st.pack].n);ps=list.map((n,i)=>piece(t,s.sheet[i][0],s.sheet[i][1],{name:n}));W=Math.max(...s.sheet.slice(0,list.length).map(p=>p[0]))+s.w;H=Math.max(...s.sheet.slice(0,list.length).map(p=>p[1]))+s.h}
   else{ps=[piece(t,0,0,vals)];W=s.w;H=s.h}
   const cut='fill="none" stroke="#FF0000" stroke-width="0.004"';
-  const body=ps.map(p=>`<path d="${p.eng}" fill="#000"/><path d="${p.cut}" ${cut}/>`+p.holes.map(h=>`<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]}" ${cut}/>`).join('')).join('');
+  const body=ps.map(p=>`<path d="${p.eng}" fill="#000"/>${p.brd?`<path d="${p.brd}" fill="#000" fill-rule="evenodd"/>`:''}<path d="${p.cut}" ${cut}/>`+p.holes.map(h=>`<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]}" ${cut}/>`).join('')).join('');
   dl(`christmas-line_${t.id}_${(vals.name||names()[0]||'').replace(/[^A-Za-z0-9]+/g,'-')}.svg`,new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${W.toFixed(3)}in" height="${H.toFixed(3)}in" viewBox="0 0 ${W.toFixed(4)} ${H.toFixed(4)}">${body}</svg>`],{type:'image/svg+xml'}))};
 
 function tiltSetup(){const stage=$('#stage'),tilt=$('#tilt');const set=(x,y)=>{tilt.style.transform=`rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg)`};
