@@ -457,21 +457,22 @@
           {
             "key": "name",
             "font": "script",
-            "h": 0.6
+            "h": 0.56
           },
           {
             "key": "year",
             "font": "cinzel",
-            "h": 0.26
+            "h": 0.28
           }
         ],
         "linesNoName": [
           {
             "key": "year",
             "font": "cinzelb",
-            "h": 0.62
+            "h": 0.5
           }
-        ]
+        ],
+        "border": true
       },
       {
         "id": "santakey",
