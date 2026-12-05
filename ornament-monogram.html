@@ -191,7 +191,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
         <div class="tilt" id="tilt"><div class="sign" id="sign" style="width:auto;height:90%;max-height:none;display:flex;justify-content:center"></div></div>
         <div class="hud">
           <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
-          <div class="top"><span class="chip">1/8" BASSWOOD</span><span class="chip wait" id="hud-st">LOADING</span></div>
+          <div class="top"><span class="chip" id="hud-mat">1/8" BASSWOOD</span><span class="chip wait" id="hud-st">LOADING</span></div>
           <div class="bot"><span class="chip">3" ROUND</span><span class="chip" id="hud-lay">CLASSIC</span></div>
         </div>
       </div>
@@ -227,8 +227,12 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
         <div class="lab">05 · Script font <b id="font-name"></b></div>
         <div class="fonts" id="fonts"></div>
       </div>
+      <div class="step">
+        <div class="lab">06 · Wood <b id="wood-name">Basswood</b></div>
+        <div class="seg" id="woods"></div>
+      </div>
       <div class="facts">
-        <div class="fact"><b>Laser-engraved in Orlando</b><span>3" basswood plywood round, ribbon included</span></div>
+        <div class="fact"><b>Laser-engraved in Orlando</b><span>3" basswood or maple plywood round, ribbon included</span></div>
         <div class="fact"><b>Order by Dec 15</b><span>For Christmas pickup. Shipping: order by Dec 12</span></div>
         <div class="fact"><b>We check every design</b><span>If anything needs a tweak, we email you before cutting</span></div>
         <div class="fact"><b>Questions?</b><span>Call (321) 364-3719 · info@siecraft.com</span></div>
@@ -295,7 +299,8 @@ fetch('/products.json',{cache:'no-cache'}).then(r=>r.json()).then(async c=>{
   st={layout:OM.layouts.some(l=>l.id===qs.get('l'))?qs.get('l'):OM.layouts[0].id,
       ini:(qs.get('i')||'J').slice(0,1).toUpperCase(),fam:(qs.get('n')||'Johnson').slice(0,14),
       yr:(qs.get('y')||'2026').slice(0,4),bot:(qs.get('b')==null?'Merry Christmas':qs.get('b')).slice(0,20),
-      font:SCRIPTS.some(f=>f.id===qs.get('f'))?qs.get('f'):SCRIPTS[0].id};
+      font:SCRIPTS.some(f=>f.id===qs.get('f'))?qs.get('f'):SCRIPTS[0].id,
+      wood:(WOODS().find(w=>w.id===qs.get('m'))||WOODS()[0]).id};
   $('#ns-fontfaces').textContent=SCRIPTS.map(f=>`@font-face{font-family:"ns-${f.id}";src:url(/fonts/namesign/${f.file}) format("truetype");font-display:swap}`).join('\n');
   build();
   if(MAKER)$('#maker').classList.add('on');
@@ -303,7 +308,12 @@ fetch('/products.json',{cache:'no-cache'}).then(r=>r.json()).then(async c=>{
   render();
 }).catch(()=>{$('#go').textContent='Unavailable';hud('OFFLINE','bad')});
 
+function WOODS(){return OM.woods||[{id:'bass',label:'Basswood',short:'basswood plywood',add:0}]}
+function wood(){return WOODS().find(w=>w.id===st.wood)||WOODS()[0]}
+function price(){return OM.price+(wood().add||0)}
 function build(){
+  $('#woods').innerHTML=WOODS().map(w=>`<button data-m="${w.id}">${esc(w.label)}<small>${w.add?'+$'+w.add:esc(w.note||'')}</small></button>`).join('');
+  $('#woods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.wood=b.dataset.m;render()});
   $('#lays').innerHTML=OM.layouts.map(l=>`<button data-l="${l.id}">${esc(l.label)}<small>${l.id==='classic'?'Initial + name':'Name on top'}</small></button>`).join('');
   $('#fonts').innerHTML=SCRIPTS.map(f=>`<button class="fbtn" data-f="${f.id}"><div class="pv" style="font-family:'ns-${f.id}',cursive">${esc(st.fam||'Name')}</div><div class="nm">${esc(f.label)}</div></button>`).join('');
   $('#ini').value=st.ini;$('#fam').value=st.fam;$('#yr').value=st.yr;$('#bot').value=st.bot;
@@ -361,7 +371,8 @@ async function render(){
   $$('.fbtn').forEach(b=>{b.classList.toggle('on',b.dataset.f===st.font);b.querySelector('.pv').textContent=(st.layout==='classic'?st.fam:st.ini)||'Name'});
   $('#lay-name').textContent=lay.label;$('#hud-lay').textContent=lay.label.toUpperCase();$('#font-name').textContent=font.label;
   $('#famcnt').textContent=`${Array.from(st.fam).length}/14`;
-  $('#price').firstChild.nodeValue=money(OM.price);
+  $('#price').firstChild.nodeValue=money(price());
+  $$('#woods button').forEach(b=>b.classList.toggle('on',b.dataset.m===st.wood));$('#wood-name').textContent=wood().label;$('#hud-mat').textContent='1/8" '+wood().label.toUpperCase();
   last=compose();
   const m=0.15, burn='#4a2a14';
   $('#sign').innerHTML=`<svg viewBox="${-m} ${-1.1} ${D+2*m} ${D+1.1+m+0.1}" role="img" aria-label="Preview of monogram ornament">
@@ -377,7 +388,7 @@ async function render(){
   const ok=!!(st.ini||st.fam);
   hud(ok?'LASER-READY ✓':'NEEDS A CHANGE',ok?'ok':'bad');msgs(ok?[]:[{err:'Add an initial or a family name.'}]);
   $('#go').disabled=!ok;$('#go').textContent=ok?'Order this ornament':'Adjust design';
-  const u=new URL(location.href);u.search=new URLSearchParams({l:st.layout,i:st.ini,n:st.fam,y:st.yr,b:st.bot,f:st.font,...(MAKER?{maker:'1'}:{})}).toString();try{history.replaceState(null,'',u)}catch(e){}
+  const u=new URL(location.href);u.search=new URLSearchParams({l:st.layout,i:st.ini,n:st.fam,y:st.yr,b:st.bot,f:st.font,m:st.wood,...(MAKER?{maker:'1'}:{})}).toString();try{history.replaceState(null,'',u)}catch(e){}
 }
 function hud(t,k){const h=$('#hud-st');h.textContent=t;h.className='chip '+(k||'')}
 function msgs(list){$('#msgs').innerHTML=list.map(m=>m.err?`<div class="msg err">${esc(m.err)}</div>`:`<div class="msg info">${esc(m.info)}</div>`).join('')}
@@ -385,8 +396,8 @@ function msgs(list){$('#msgs').innerHTML=list.map(m=>m.err?`<div class="msg err"
 // ---------- order ----------
 let delivery='pickup';
 function summary(){const lay=OM.layouts.find(l=>l.id===st.layout), f=SCRIPTS.find(x=>x.id===st.font);
-  return `${lay.label} layout · initial "${st.ini}" · name "${st.fam}" · ${st.yr} · "${st.bot}" · ${f.label} script`}
-function openOrder(){$('#osum').innerHTML=`<b>Monogram ornament</b><br>${esc(summary())}<br>Price <b>${money(OM.price)}</b> each · free Orlando pickup, or ${money(OM.ship)} shipping`;$('#oerr').textContent='';$('#dlg').showModal()}
+  return `${lay.label} layout · initial "${st.ini}" · name "${st.fam}" · ${st.yr} · "${st.bot}" · ${f.label} script · ${wood().label}`}
+function openOrder(){$('#osum').innerHTML=`<b>Monogram ornament</b><br>${esc(summary())}<br>Price <b>${money(price())}</b> each · free Orlando pickup, or ${money(OM.ship)} shipping`;$('#oerr').textContent='';$('#dlg').showModal()}
 $('#ocancel').onclick=()=>$('#dlg').close();
 $('#odel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;delivery=b.dataset.v;$$('#odel button').forEach(x=>x.classList.toggle('on',x===b));$('#ozipw').style.display=delivery==='ship'?'':'none'});
 $('#oform').addEventListener('submit',async e=>{
@@ -395,8 +406,8 @@ $('#oform').addEventListener('submit',async e=>{
   btn.disabled=true;btn.textContent='Sending…';
   let photo=null;try{photo=await mockupJPEG()}catch(err){}
   const link=new URL(location.href);link.searchParams.set('maker','1');
-  const body={fname:f.fname,lname:f.lname,email:f.email,phone:f.phone,website:f.website,type:'Monogram Ornament',material:'1/8in basswood plywood (laser)',size:'3in round',qty:'1',finish:'Natural, engraved',
-    delivery,zip:f.zip||'',text:`ORNAMENT ${summary()}\nBuilder price: ${money(OM.price)} each + ${money(OM.ship)} shipping or free pickup\nLaser file (open in maker mode): ${link.toString()}`,notes:f.notes||'',photos:photo?[{type:'image/jpeg',data:photo}]:[]};
+  const body={fname:f.fname,lname:f.lname,email:f.email,phone:f.phone,website:f.website,type:'Monogram Ornament',material:`1/8in ${wood().short} (laser)`,size:'3in round',qty:'1',finish:'Natural, engraved',
+    delivery,zip:f.zip||'',text:`ORNAMENT ${summary()}\nBuilder price: ${money(price())} each + ${money(OM.ship)} shipping or free pickup\nLaser file (open in maker mode): ${link.toString()}`,notes:f.notes||'',photos:photo?[{type:'image/jpeg',data:photo}]:[]};
   try{const r=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok)throw new Error(j.error&&j.error!=='send_failed'&&j.error!=='not_configured'?j.error:'Could not send right now.');
     $('#dlg').close();toast('Order sent! Check your email for a confirmation. We\'ll reply with your total and payment link.')}

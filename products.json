@@ -300,7 +300,7 @@
     ]
   },
   "ornamentName": {
-    "_readme": "Name cut-out ornament builder (/ornament-name). Laser-cut from 1/8in (3 mm) basswood on the xTool D1 Pro; engine stock 'laser3' (min stroke 0.08in, hanging loop added at the balance point). Fonts limited to ones that pass the strength test without heavy thickening (Nov 28, 2026). Starter prices: Steve to confirm.",
+    "_readme": "Name cut-out ornament builder (/ornament-name). Laser-cut from 1/8in (3 mm) basswood on the xTool D1 Pro; engine stock 'laser3' (min stroke 0.08in, hanging loop added at the balance point). Fonts limited to ones that pass the strength test without heavy thickening (Nov 28, 2026). Starter prices: Steve to confirm. Wood choice: basswood or maple plywood (both 1/8in xTool); maple adds 'add' dollars. Steve to confirm the maple upcharge.",
     "visible": true,
     "name": "Name Cut-Out Ornament",
     "maxChars": 12,
@@ -357,6 +357,22 @@
       "yellowtail",
       "titan",
       "alfaslab"
+    ],
+    "woods": [
+      {
+        "id": "bass",
+        "label": "Basswood",
+        "short": "basswood plywood",
+        "note": "Light, even grain",
+        "add": 0
+      },
+      {
+        "id": "maple",
+        "label": "Maple",
+        "short": "maple plywood",
+        "note": "Premium, warmer tone",
+        "add": 3
+      }
     ]
   },
   "ornamentMonogram": {
@@ -380,6 +396,22 @@
       "grandhotel",
       "pacifico",
       "yellowtail"
+    ],
+    "woods": [
+      {
+        "id": "bass",
+        "label": "Basswood",
+        "short": "basswood plywood",
+        "note": "Light, even grain",
+        "add": 0
+      },
+      {
+        "id": "maple",
+        "label": "Maple",
+        "short": "maple plywood",
+        "note": "Premium, warmer tone",
+        "add": 3
+      }
     ]
   },
   "ornaments": {
