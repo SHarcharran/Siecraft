@@ -112,7 +112,7 @@ SieCraftcnc@gmail.com
 - Prices/options: `products.json` → `nameSign` (server-priced in `api/checkout.js`, kind `namesign`). Shop closed → "Order this design" emails a quote (with mockup) via `api/quote.js`. Every order includes a `?maker=1` link that opens the design with DXF download.
 
 ## Christmas ornaments (/ornaments) — added Nov 28, 2026 (branch feat/ornaments)
-- `ornaments.html` hub: Name Cut-Out (live), Monogram (live), Custom House (quote), Memory QR (coming soon). Images in `img/ornaments/` are sample designs.
+- `ornaments.html` hub: Name Cut-Out (live), Monogram (live), Baby's First Christmas (quote), Memory QR (coming soon). Images in `img/ornaments/` are sample designs.
 - `ornament-name.html`: same engine as the name sign, stock `laser3` (1/8in basswood, xTool D1 Pro): min stroke 0.08in, min capital 0.38in, hanging loop added above the balance point so it hangs level. Fonts limited to the ones that pass without heavy thickening: Pacifico, Grand Hotel, Yellowtail, Titan One, Alfa Slab. Two-word names get a joining bar automatically. Maker mode (`?maker=1`) downloads an SVG (red = cut) or DXF.
 - `ornament-monogram.html`: 3in round, engraved; Classic and Family layouts; text converted to outlines with opentype.js. Maker mode SVG: red = cut circle + hole, black = engrave. Cinzel fonts in `fonts/ornament/` (OFL).
 - Prices: `products.json` → `ornamentName`, `ornamentMonogram` (starter prices; Steve to confirm). Orders go through `/api/quote` (order request + payment link) until online checkout supports ornaments.
