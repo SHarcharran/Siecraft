@@ -106,7 +106,7 @@ module.exports = async (req, res) => {
     if (!p || typeof p.data !== 'string' || !ALLOWED_TYPES.includes(p.type)) continue;
     total += p.data.length;
     if (total > MAX_TOTAL_B64) {
-      res.status(413).json({ error: 'Photos are too large. Try fewer or smaller photos, or text them to us.' });
+      res.status(413).json({ error: 'Photos are too large. Try fewer or smaller photos, or email them to info@siecraft.com.' });
       return;
     }
     const ext = p.type.split('/')[1].replace('jpeg', 'jpg');
@@ -172,9 +172,9 @@ module.exports = async (req, res) => {
         '',
         `Thanks for reaching out about a ${q.type || 'custom piece'}. Your request reached us, and we'll reply with an exact price${q.delivery === 'ship' ? ` including shipping to ${q.zip}` : ' (free pickup in Orlando)'}. Once you approve and place your deposit, we'll send your free design proof.`,
         '',
-        `Your quote number is ${ref}. Mention it if you call or text.`,
+        `Your quote number is ${ref}. Mention it if you call.`,
         '',
-        'Questions, or want to add something? Just reply to this email or text (321) 364-3719.',
+        'Questions, or want to add something? Just reply to this email or call (321) 364-3719.',
         '',
         'SieCraft',
         'Made in Orlando, FL · siecraft.com'

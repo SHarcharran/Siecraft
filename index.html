@@ -847,7 +847,7 @@ body {
     <div class="order-step" id="os-success" style="text-align:center;padding:32px 0;">
       <div style="font-size:56px;margin-bottom:16px;">🎉</div>
       <div style="font-family:var(--bebas);font-size:28px;letter-spacing:.06em;color:#fff;margin-bottom:10px;">ORDER SENT!</div>
-      <div style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px;">We got your request and emailed you a confirmation. We'll reply soon with your exact price. Check your email and texts!<br><br>Questions? Call or text us anytime.</div>
+      <div style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px;">We got your request and emailed you a confirmation. We'll reply soon with your exact price. Check your email!<br><br>Questions? Call us anytime.</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <a href="tel:+13213643719" class="btn btn-primary">📱 (321) 364-3719</a>
         <button class="btn btn-outline" onclick="resetOrder()">Place Another Order</button>
@@ -963,7 +963,7 @@ body {
     <div class="faq-list" id="faq-list-app"></div>
     <div style="margin-top:32px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;">
       <div style="font-family:var(--bebas);font-size:22px;letter-spacing:.06em;color:#fff;margin-bottom:6px;">Still have a question?</div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Text or call us.</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Call or email us.</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <a href="tel:+13213643719" class="btn btn-primary">📱 (321) 364-3719</a>
         <a href="mailto:info@siecraft.com" class="btn btn-outline">✉️ Email Us</a>
@@ -1323,11 +1323,11 @@ function submitCOApp() {
     if (data && data.url) { window.location.href = data.url; return; }
     payBtn.disabled = false; payBtn.innerHTML = originalLabel;
     showCOError((data && data.error ? escHtml(data.error)+' ' : 'Checkout is unavailable right now. ')
-      + 'Use the <a href="#order" onclick="closeCOApp();showTab(\'order\');return false;" style="color:#fff;">free quote form</a> instead, or text <a href="tel:+13213643719" style="color:#fff;">(321) 364-3719</a>.');
+      + 'Use the <a href="#order" onclick="closeCOApp();showTab(\'order\');return false;" style="color:#fff;">free quote form</a> instead, or call <a href="tel:+13213643719" style="color:#fff;">(321) 364-3719</a>.');
   })
   .catch(function(){
     payBtn.disabled = false; payBtn.innerHTML = originalLabel;
-    showCOError('Connection problem. Please try again, or text <a href="tel:+13213643719" style="color:#fff;">(321) 364-3719</a>.');
+    showCOError('Connection problem. Please try again, or call <a href="tel:+13213643719" style="color:#fff;">(321) 364-3719</a>.');
   });
 }
 
@@ -1393,11 +1393,11 @@ var FAQ_DATA = [
   {q:'Can I see a design before you start?',a:"Absolutely — every order gets a free digital design proof. We don't cut until you approve."},
   {q:'What wood types do you use?',a:'Baltic birch for name signs, cedar for outdoor signs, and pine for budget pieces. Premium hardwoods like walnut, maple and mahogany are sourced for each custom order.'},
   {q:'Do you do bulk or corporate orders?',a:'Yes. Tell us how many pieces you need and we will quote the whole order.'},
-  {q:'What if I don\'t like the finished piece?',a:"You approve a digital proof before anything is cut, so you see exactly what you're getting. Your deposit is fully refundable until you approve the proof. If something is wrong with a finished piece, text us and we'll work out a fair solution."},
+  {q:'What if I don\'t like the finished piece?',a:"You approve a digital proof before anything is cut, so you see exactly what you're getting. Your deposit is fully refundable until you approve the proof. If something is wrong with a finished piece, call us and we'll work out a fair solution."},
   {q:'Can I send a photo or logo?',a:'Yes! Send us your logo, a photo, or any artwork and we\'ll process it for engraving.'},
   {q:'How do I pay?',a:'Pay online by card, Apple Pay, or Google Pay through Stripe. 50% deposit to begin (fully refundable until you approve your proof), balance on completion.'},
   {q:'Do you ship or is it pickup only?',a:'Both! Local pickup is free in Orlando. We also ship anywhere in the US via USPS or UPS.'},
-  {q:'I have a deadline. Can you make it?',a:'Tell us the date when you request a quote, or text (321) 364-3719. We will tell you honestly whether we can make it before you pay anything.'},
+  {q:'I have a deadline. Can you make it?',a:'Tell us the date when you request a quote, or call (321) 364-3719. We will tell you honestly whether we can make it before you pay anything.'},
   {q:'What areas do you serve?',a:'We\'re based in Orlando and serve all of Central Florida — Winter Park, Lake Nona, Dr. Phillips, Kissimmee, and beyond. We also ship nationally.'},
 ];
 
@@ -1568,7 +1568,7 @@ function submitOrder() {
       +'Please text or call <a href="tel:+13213643719" style="color:#fff;">(321) 364-3719</a> or email <a href="mailto:info@siecraft.com" style="color:#fff;">info@siecraft.com</a>. Sorry for the hassle.');
   }).catch(function(){
     btn.disabled = false; btn.innerHTML = label;
-    showOrderError('<strong style="color:#fff;">Connection problem. Your request was not sent.</strong><br>Check your signal and try again, or text <a href="tel:+13213643719" style="color:#fff;">(321) 364-3719</a>.');
+    showOrderError('<strong style="color:#fff;">Connection problem. Your request was not sent.</strong><br>Check your signal and try again, or call <a href="tel:+13213643719" style="color:#fff;">(321) 364-3719</a>.');
   });
 }
 

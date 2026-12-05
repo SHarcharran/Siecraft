@@ -231,7 +231,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
         <div class="fact"><b>Laser-engraved in Orlando</b><span>3" basswood round, ribbon included</span></div>
         <div class="fact"><b>Order by Dec 15</b><span>For Christmas pickup. Shipping: order by Dec 12</span></div>
         <div class="fact"><b>We check every design</b><span>If anything needs a tweak, we email you before cutting</span></div>
-        <div class="fact"><b>Questions?</b><span>Text (321) 364-3719 · info@siecraft.com</span></div>
+        <div class="fact"><b>Questions?</b><span>Call (321) 364-3719 · info@siecraft.com</span></div>
       </div>
       <div class="maker" id="maker"><b>Maker mode</b> · laser file for this exact design
         <div><button id="dl-svg">⬇ SVG for XCS (red = cut, black = engrave)</button></div>
@@ -299,7 +299,7 @@ fetch('/products.json',{cache:'no-cache'}).then(r=>r.json()).then(async c=>{
   $('#ns-fontfaces').textContent=SCRIPTS.map(f=>`@font-face{font-family:"ns-${f.id}";src:url(/fonts/namesign/${f.file}) format("truetype");font-display:swap}`).join('\n');
   build();
   if(MAKER)$('#maker').classList.add('on');
-  try{await Promise.all(Object.entries(FILES).map(([id,u])=>loadFont(id,u)));}catch(e){hud('OFFLINE','bad');msgs([{err:'The preview fonts did not load. Refresh, or text (321) 364-3719 to order.'}]);return}
+  try{await Promise.all(Object.entries(FILES).map(([id,u])=>loadFont(id,u)));}catch(e){hud('OFFLINE','bad');msgs([{err:'The preview fonts did not load. Refresh, or call (321) 364-3719 to order.'}]);return}
   render();
 }).catch(()=>{$('#go').textContent='Unavailable';hud('OFFLINE','bad')});
 
@@ -400,7 +400,7 @@ $('#oform').addEventListener('submit',async e=>{
   try{const r=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok)throw new Error(j.error&&j.error!=='send_failed'&&j.error!=='not_configured'?j.error:'Could not send right now.');
     $('#dlg').close();toast('Order sent! Check your email for a confirmation. We\'ll reply with your total and payment link.')}
-  catch(err){$('#oerr').textContent=err.message+' Or text (321) 364-3719.'}
+  catch(err){$('#oerr').textContent=err.message+' Or call (321) 364-3719.'}
   btn.disabled=false;btn.textContent='Send order';
 });
 async function mockupJPEG(){const svg=$('#sign svg');if(!svg)return null;const s=new XMLSerializer().serializeToString(svg);const img=new Image();const url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));

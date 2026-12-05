@@ -385,7 +385,7 @@
   "ornaments": {
     "_readme": "Ornaments hub (/ornaments). Order deadline shown on the pages.",
     "orderBy": "Dec 15",
-    "rush": "After Dec 15, text us first: (321) 364-3719"
+    "rush": "After Dec 15, call us first: (321) 364-3719"
   },
   "christmasLine": {
     "_readme": "Template ornaments from the SieCraft Christmas Line (command center, Nov 10). Shapes: js/christmas-line-shapes.json (one piece + sheet positions, inches). Customer fills the text; the page fits it into the template's engrave box. Prices from the Christmas Line sheet; Steve to confirm.",

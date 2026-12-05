@@ -167,6 +167,6 @@ module.exports = async (req, res) => {
     res.status(200).json({ url: session.url });
   } catch (err) {
     console.error('checkout error:', err && err.message);
-    res.status(500).json({ error: 'Could not start checkout. Please try again or text us.' });
+    res.status(500).json({ error: 'Could not start checkout. Please try again or call (321) 364-3719.' });
   }
 };
