@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Custom Name Ornament Builder · Laser-Cut Christmas Ornaments | SieCraft Orlando</title>
-<meta name="description" content="Design a personalized name ornament live: type a name, pick a font and color, and see exactly what we'll cut. Laser-cut from basswood in Orlando, FL. Free local pickup or US shipping.">
+<meta name="description" content="Design a personalized name ornament live: type a name, pick a font and color, and see exactly what we'll cut. Laser-cut from basswood plywood in Orlando, FL. Free local pickup or US shipping.">
 <link rel="canonical" href="https://siecraft.com/ornament-name">
 <meta property="og:title" content="Design your name ornament · SieCraft">
 <meta property="og:description" content="Type a name, pick a font and color, and see exactly what we'll cut. Laser-cut in Orlando.">
@@ -224,11 +224,11 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
         <div class="seg" id="sizes"></div>
       </div>
       <div class="step">
-        <div class="lab">04 · Finish <b id="fin-name">Natural birch</b></div>
+        <div class="lab">04 · Finish <b id="fin-name">Natural wood</b></div>
         <div class="sw" id="fins"></div>
       </div>
       <div class="facts">
-        <div class="fact"><b>Laser-cut in Orlando</b><span>1/8" basswood, ribbon included</span></div>
+        <div class="fact"><b>Laser-cut in Orlando</b><span>1/8" basswood plywood, ribbon included</span></div>
         <div class="fact"><b>Order by Dec 15</b><span>For Christmas pickup. Shipping: order by Dec 12</span></div>
         <div class="fact"><b>We check every design</b><span>If anything needs a tweak, we email you before cutting</span></div>
         <div class="fact"><b>Questions?</b><span>Call (321) 364-3719 · info@siecraft.com</span></div>
@@ -290,7 +290,7 @@ fetch('/products.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{
   const fmap=Object.fromEntries(c.nameSign.fonts.map(f=>[f.id,f]));
   NS={maxChars:ORN.maxChars,fonts:ORN.fonts.map(id=>fmap[id]).filter(Boolean),
       sizes:ORN.sizes.map(s=>({width:s.width,price:s.price,paint:ORN.paint,ship:ORN.ship,label:s.label})),
-      stock:[{id:ORN.stock,label:'1/8" basswood (laser)',note:'Laser-cut',add:[0,0]}],finishes:ORN.finishes};
+      stock:[{id:ORN.stock,label:'1/8" basswood plywood (laser)',note:'Laser-cut',add:[0,0]}],finishes:ORN.finishes};
   // initial state (deep link aware)
   const font=NS.fonts.find(f=>f.id===qs.get('f'))||NS.fonts[0];
   st={text:(qs.get('n')||'Emma').slice(0,NS.maxChars||12),font:font.id,
@@ -449,7 +449,7 @@ async function checkout(){
 let delivery='pickup';
 function openOrder(){
   const c=cur();
-  $('#osum').innerHTML=`<b>"${esc(st.text.trim())}"</b> · ${esc(c.font.label)} font<br>${c.size.width}in wide (about ${last.height.toFixed(1)}in tall) · 1/8" basswood · ${esc(c.fin.label)}${st.bar?' · joining bar':''}<br>Ornament price <b>${money(c.price)}</b> each · free Orlando pickup, or ${money(c.size.ship)} shipping`;
+  $('#osum').innerHTML=`<b>"${esc(st.text.trim())}"</b> · ${esc(c.font.label)} font<br>${c.size.width}in wide (about ${last.height.toFixed(1)}in tall) · 1/8" basswood plywood · ${esc(c.fin.label)}${st.bar?' · joining bar':''}<br>Ornament price <b>${money(c.price)}</b> each · free Orlando pickup, or ${money(c.size.ship)} shipping`;
   $('#oerr').textContent='';$('#dlg').showModal();
 }
 $('#ocancel').onclick=()=>$('#dlg').close();
@@ -462,7 +462,7 @@ $('#oform').addEventListener('submit',async e=>{
   let photo=null; try{photo=await mockupJPEG()}catch(err){}
   const link=new URL(location.href);link.searchParams.set('maker','1');
   const body={fname:f.fname,lname:f.lname,email:f.email,phone:f.phone,website:f.website,
-    type:'Name Cut-Out Ornament',material:'1/8in basswood (laser)',size:`${c.size.width}in wide (about ${last.height.toFixed(1)}in tall)`,qty:'1',finish:c.fin.label,
+    type:'Name Cut-Out Ornament',material:'1/8in basswood plywood (laser)',size:`${c.size.width}in wide (about ${last.height.toFixed(1)}in tall)`,qty:'1',finish:c.fin.label,
     delivery,zip:f.zip||'',
     text:`ORNAMENT "${st.text.trim()}" · ${c.font.label} font (${c.font.family}) · ${c.fin.label}\nBuilder price: ${money(c.price)} each + ${money(c.size.ship)} shipping or free pickup\nCut file (laser, open in maker mode): ${link.toString()}`,
     notes:f.notes||'',photos:photo?[{type:'image/jpeg',data:photo}]:[]};
