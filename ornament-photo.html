@@ -140,7 +140,7 @@ h1 span{background:linear-gradient(90deg,#fff,#ffb4b4 60%,var(--red));-webkit-ba
 .go{border:0;border-radius:14px;background:var(--red);color:#fff;font:700 16px var(--sans);padding:15px 22px;cursor:pointer;box-shadow:0 8px 24px rgba(212,32,32,.35);transition:transform .15s,opacity .2s;white-space:nowrap}
 .go:active{transform:scale(.97)}.go:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 /* modal */
-dialog{border:1px solid var(--border);border-radius:20px;background:#101017;color:var(--text);padding:20px;width:min(520px,94vw);max-height:92vh}
+dialog{margin:auto;border:1px solid var(--border);border-radius:20px;background:#101017;color:var(--text);padding:20px;width:min(520px,94vw);max-height:92vh}
 #crop .cwrap{position:relative;display:flex;justify-content:center;margin:12px 0;touch-action:none;user-select:none}
 #ccv{max-width:100%;max-height:58vh;border-radius:10px;touch-action:none;cursor:move}
 .cropbtn{margin-top:10px;width:100%;background:#16161f;border:1px solid #2a2a3c;color:var(--text);border-radius:12px;padding:11px;font:600 14px var(--sans);cursor:pointer}
@@ -272,7 +272,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
 <dialog id="crop">
   <h2>Crop your photo</h2>
   <p style="font-size:13px;color:var(--muted)">Drag the box to move it. Drag a corner to resize.</p>
-  <div class="seg" id="cropar" style="margin-top:10px"><button data-r="0" class="on">Free</button><button data-r="1">Square</button><button data-r="0.8">Tall</button><button data-r="1.25">Wide</button></div>
+  <div class="seg" id="cropar" style="margin-top:10px"><button data-r="0" class="on">Free</button><button data-r="1">Square</button><button data-r="0.8">Tall</button><button data-r="1.3333">Wide</button></div>
   <div class="cwrap"><canvas id="ccv"></canvas></div>
   <div class="row"><button type="button" class="ghost" id="creset">Reset</button><button type="button" class="ghost" id="ccancel">Cancel</button><button type="button" class="go" id="capply">Apply crop</button></div>
 </dialog>
@@ -351,7 +351,8 @@ function loadTpl(){
 }
 // ---------- crop ----------
 (function(){
-  const cv=$('#ccv'),g=cv.getContext('2d');let sc=1,box=null,ratio=0,drag=null;
+  const cv=$('#ccv'),g=cv.getContext('2d');let sc=1,box=null,ratio=0,drag=null,cropRatio=0;
+  const markRatio=()=>$$('#cropar button').forEach(b=>b.classList.toggle('on',Math.abs(parseFloat(b.dataset.r)-ratio)<1e-3));
   const draw=()=>{g.drawImage(imgOrig,0,0,cv.width,cv.height);const [x,y,w,h]=box.map(v=>v*sc);
     g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,cv.width,y);g.fillRect(0,y+h,cv.width,cv.height-y-h);g.fillRect(0,y,x,h);g.fillRect(x+w,y,cv.width-x-w,h);
     g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(x,y,w,h);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;
@@ -374,14 +375,14 @@ function loadTpl(){
   ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>drag=null));
   $('#cropopen').addEventListener('click',()=>{if(!imgOrig)return;const maxW=Math.min(460,innerWidth*0.86),maxH=innerHeight*0.55;
     sc=Math.min(maxW/imgOrig.width,maxH/imgOrig.height);cv.width=Math.round(imgOrig.width*sc);cv.height=Math.round(imgOrig.height*sc);
-    box=cropBox?cropBox.slice():[imgOrig.width*0.05,imgOrig.height*0.05,imgOrig.width*0.9,imgOrig.height*0.9];ratio=0;
-    $$('#cropar button').forEach(b=>b.classList.toggle('on',b.dataset.r==='0'));draw();$('#crop').showModal()});
+    box=cropBox?cropBox.slice():[imgOrig.width*0.05,imgOrig.height*0.05,imgOrig.width*0.9,imgOrig.height*0.9];ratio=cropBox?cropRatio:0;
+    markRatio();draw();$('#crop').showModal()});
   $('#cropar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#cropar button').forEach(x=>x.classList.toggle('on',x===b));setRatio(parseFloat(b.dataset.r));draw()});
   $('#creset').addEventListener('click',()=>{box=[0,0,imgOrig.width,imgOrig.height];ratio=0;$$('#cropar button').forEach(b=>b.classList.toggle('on',b.dataset.r==='0'));draw()});
   $('#ccancel').addEventListener('click',()=>$('#crop').close());
   $('#capply').addEventListener('click',()=>{const [x,y,w,h]=box.map(Math.round);
-    if(x<=1&&y<=1&&w>=imgOrig.width-2&&h>=imgOrig.height-2){img=imgOrig;cropBox=null}
-    else{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(imgOrig,x,y,w,h,0,0,w,h);img=c;cropBox=[x,y,w,h]}
+    if(x<=1&&y<=1&&w>=imgOrig.width-2&&h>=imgOrig.height-2){img=imgOrig;cropBox=null;cropRatio=0}
+    else{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(imgOrig,x,y,w,h,0,0,w,h);img=c;cropBox=[x,y,w,h];cropRatio=ratio}
     st.zoom=1;st.px=0;st.py=0;['zoom','px','py'].forEach(k=>$('#'+k).value=st[k]);
     $('#cropopen').textContent=cropBox?'✂️ Cropped · tap to change':'✂️ Crop photo';$('#crop').close();render()});
 })();
