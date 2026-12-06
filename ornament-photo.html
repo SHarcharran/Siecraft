@@ -211,7 +211,6 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
         <button class="on" data-w="tree" style="background:#24452f" aria-label="Christmas tree"></button>
         <button data-w="light" style="background:#e4ded4" aria-label="Light"></button>
         <button data-w="dark" style="background:#2f3237" aria-label="Dark"></button>
-        <label style="margin-left:auto;font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px"><input type="checkbox" id="guide" checked> Show photo area</label>
       </div>
       <div class="note">Preview is computer-made. Real engraving depends on your photo and the wood grain. Your proof shows the final look.</div>
       <div class="msgs" id="msgs"></div>
@@ -302,7 +301,7 @@ const FONTS=[{id:'cinzel',label:'Classic',family:'SCCinzel',url:'/fonts/ornament
 const WOODC={bass:[238,214,173],maple:[229,196,148]}, BURN=[86,46,22], EDGE=[150,100,55];
 const TOPDECO={'02':1,'09':1};                 // shapes with a decoration at the top centre
 let OP=null, TPL=null, tplData=null, img=null, imgName='', delivery='pickup';
-const st={tpl:qs.get('t')||'01',top:qs.get('a')??'Merry Christmas',bot:qs.get('b')??'The Johnsons · 2026',font:qs.get('f')||'cinzel',wood:qs.get('m')||'bass',zoom:1,px:0,py:0,br:0,bs:+(qs.get('s')||1),by:+(qs.get('y')||0),guide:true};
+const st={tpl:qs.get('t')||'01',top:qs.get('a')??'Merry Christmas',bot:qs.get('b')??'The Johnsons · 2026',font:qs.get('f')||'cinzel',wood:qs.get('m')||'bass',zoom:1,px:0,py:0,br:0,bs:+(qs.get('s')||1),by:+(qs.get('y')||0),guide:false};
 function msgs(list){$('#msgs').innerHTML=list.map(m=>m.err?`<div class="msg err">${esc(m.err)}</div>`:`<div class="msg info">${esc(m.info)}</div>`).join('')}
 function hud(t,cls){const e=$('#hud-st');e.textContent=t;e.className='chip '+(cls||'')}
 
@@ -327,7 +326,6 @@ function build(){
   $('#bot').addEventListener('input',e=>{st.bot=e.target.value;render()});
   ['zoom','px','py','br','bs','by'].forEach(k=>$('#'+k).addEventListener('input',e=>{st[k]=parseFloat(e.target.value);render()}));
   $('#bs').value=st.bs;$('#by').value=st.by;
-  $('#guide').addEventListener('change',e=>{st.guide=e.target.checked;render()});
   $('#file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)loadPhoto(f)});
   const drop=$('#drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault()}));
   drop.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadPhoto(f)});
