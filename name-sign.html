@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Custom Name Sign Builder · Wood Name Cutouts | SieCraft Orlando</title>
-<meta name="description" content="Design a custom wood name sign live: type a name, pick a font and size, and see exactly what we'll cut. CNC-cut from Baltic birch in Orlando, FL. Ships US-wide or free local pickup.">
+<meta name="description" content="Design a custom wood name sign live: type a name, pick a font, size and color, and see exactly what we'll cut. CNC-cut from Baltic birch in Orlando, FL. Ships US-wide or free local pickup.">
 <link rel="canonical" href="https://siecraft.com/name-sign">
 <meta property="og:title" content="Design your wood name sign · SieCraft">
-<meta property="og:description" content="Type a name, pick a font, and see exactly what we'll cut. CNC-cut in Orlando.">
+<meta property="og:description" content="Type a name, pick a font and color, and see exactly what we'll cut. CNC-cut in Orlando.">
 <meta property="og:image" content="https://siecraft.com/og-image-v2.png">
 <meta name="theme-color" content="#080808">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,7 +183,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
 <main class="wrap">
   <div class="kicker"><i></i> Live CNC preview</div>
   <h1><span>Your name.</span><br>Cut in real wood.</h1>
-  <p class="lede">Type a name, pick a font and size. The preview is the exact shape our CNC will cut, so what you see is what you get. Made in Orlando, FL.</p>
+  <p class="lede">Type a name, pick a font, size and color. The preview is the exact shape our CNC will cut, so what you see is what you get. Made in Orlando, FL.</p>
 
   <div class="grid">
     <div class="stage-wrap">
@@ -320,7 +320,6 @@ function buildControls(){
   $('#sizes').innerHTML=NS.sizes.map(s=>`<button data-w="${s.width}">${s.width}"<small>wide</small></button>`).join('');
   $('#stocks').innerHTML=NS.stock.map(s=>`<button data-t="${esc(s.id)}">${esc(s.id)}"<small>${esc(s.note.split(',')[0])}</small></button>`).join('');
   $('#fins').innerHTML=NS.finishes.map(f=>`<button data-c="${f.id}" class="${f.id==='natural'?'natural':''}" style="${f.id==='natural'?'':'background:'+f.hex}" aria-label="${esc(f.label)}" title="${esc(f.label)}"></button>`).join('');
-  if(NS.finishes.length<2){const st_=$('#fins').closest('.step');if(st_)st_.hidden=true}
   $('#name').addEventListener('input',e=>{st.text=e.target.value.slice(0,NS.maxChars||16);syncNames();render();go(true)});
   $('#fcats').innerHTML=Object.entries(FCATS).map(([k,v])=>`<button type="button" data-c="${k}">${v}</button>`).join('');
   $('#fcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fcat=b.dataset.c;fexp=false;layoutFonts()});

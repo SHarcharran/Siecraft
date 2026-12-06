@@ -178,6 +178,42 @@
         "label": "Natural birch",
         "hex": "#e3c393",
         "paint": false
+      },
+      {
+        "id": "white",
+        "label": "White",
+        "hex": "#f3f0e8",
+        "paint": true
+      },
+      {
+        "id": "black",
+        "label": "Black",
+        "hex": "#1c1c1e",
+        "paint": true
+      },
+      {
+        "id": "sage",
+        "label": "Sage",
+        "hex": "#9aae8a",
+        "paint": true
+      },
+      {
+        "id": "navy",
+        "label": "Navy",
+        "hex": "#203a5c",
+        "paint": true
+      },
+      {
+        "id": "blush",
+        "label": "Blush",
+        "hex": "#e6b3ab",
+        "paint": true
+      },
+      {
+        "id": "gold",
+        "label": "Gold",
+        "hex": "#c7a046",
+        "paint": true
       }
     ],
     "fonts": [
@@ -262,8 +298,7 @@
         "family": "Titan One",
         "bar": true
       }
-    ],
-    "_paintNote": "Painted finishes removed Dec 2026 (Steve not painting for now). Restore from git history to bring colors back."
+    ]
   },
   "ornamentName": {
     "_readme": "Name cut-out ornament builder (/ornament-name). Laser-cut from 1/8in (3 mm) basswood on the xTool D1 Pro; engine stock 'laser3' (min stroke 0.08in, hanging loop added at the balance point). Fonts limited to ones that pass the strength test without heavy thickening (Nov 28, 2026). Starter prices: Steve to confirm. Wood choice: basswood or maple plywood (both 1/8in xTool); maple adds 'add' dollars. Steve to confirm the maple upcharge.",
@@ -291,6 +326,30 @@
         "label": "Natural wood",
         "hex": "#e3c393",
         "paint": false
+      },
+      {
+        "id": "white",
+        "label": "Snow white",
+        "hex": "#f3f0e8",
+        "paint": true
+      },
+      {
+        "id": "red",
+        "label": "Christmas red",
+        "hex": "#b3261e",
+        "paint": true
+      },
+      {
+        "id": "green",
+        "label": "Pine green",
+        "hex": "#2f5d3a",
+        "paint": true
+      },
+      {
+        "id": "gold",
+        "label": "Gold",
+        "hex": "#c7a046",
+        "paint": true
       }
     ],
     "fonts": [
@@ -315,8 +374,7 @@
         "note": "Premium, warmer tone",
         "add": 3
       }
-    ],
-    "_paintNote": "Painted finishes removed Dec 2026 (Steve not painting for now). Restore from git history to bring colors back."
+    ]
   },
   "ornamentMonogram": {
     "_readme": "Monogram ornament builder (/ornament-monogram). 3in round, 1/8in basswood, laser-engraved, cut with a hanging hole. Starter price: Steve to confirm.",
