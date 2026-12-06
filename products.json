@@ -108,7 +108,7 @@
       ]
     }
   ],
-  "shopOpen": false,
+  "shopOpen": true,
   "shipping": {
     "flat": 6,
     "label": "USPS shipping (US)",
