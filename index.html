@@ -679,7 +679,7 @@ body {
       <div style="font-size:30px;line-height:1">✨</div>
       <div style="flex:1;min-width:0"><div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--red);text-transform:uppercase">New · Live preview</div>
         <div style="font-family:var(--bebas);font-size:24px;letter-spacing:.03em;line-height:1.05;margin-top:2px">Design your wood name sign</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Type a name, pick a font and color, see exactly what we'll cut.</div></div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Type a name, pick a font, see exactly what we'll cut.</div></div>
       <div style="font-weight:700;color:var(--red);white-space:nowrap">Start →</div>
     </a>
     <div class="shop-tabs-row">
@@ -781,7 +781,7 @@ body {
           <select class="form-select" id="o-finish">
             <option>Not sure — advise me</option><option>Match my photo</option>
             <option>Natural / Raw</option><option>Stain + Seal</option>
-            <option>Painted</option><option>Stain + painted accents (e.g. gold)</option>
+            
             <option>Outdoor Weather Seal</option>
           </select>
           <div style="font-size:12px;color:var(--dim);margin-top:4px;">Have a picture of the look you want? Pick "Match my photo" and add it on the next step.</div>
@@ -1425,13 +1425,13 @@ function toggleFaqApp(i) {
 (function(){
   var ALL_WOOD=['Not sure — advise me','Pine','Cedar','Walnut','Maple'];
   var ALL_SIZE=['Small — up to 8"×6"','Medium — up to 16"×10"','Large — up to 24"×18"','Custom — up to 24" max (add size in notes)'];
-  var ALL_FIN=['Not sure — advise me','Match my photo','Natural / Raw','Stain + Seal','Painted','Stain + painted accents (e.g. gold)','Outdoor Weather Seal'];
+  var ALL_FIN=['Not sure — advise me','Match my photo','Natural / Raw','Stain + Seal','Outdoor Weather Seal'];
   var RULES={
     'Cutting / Serving Board':{wood:['Maple','Walnut','Not sure — advise me'],size:['Small — about 12"×9"','Medium — about 16"×11"','Large — up to 20"×14"','Custom — up to 24" max (add size in notes)'],fin:['Food-safe oil finish']},
     'Coaster Set':{wood:['Maple','Walnut','Not sure — advise me'],size:['Standard — 4" coasters, set of 4'],fin:['Not sure — advise me','Natural / Raw','Stain + Seal']},
-    'Christmas Ornament':{size:['Standard — about 3.5"'],fin:['Not sure — advise me','Match my photo','Natural / Raw','Painted']},
+    'Christmas Ornament':{size:['Standard — about 3.5"'],fin:['Not sure — advise me','Match my photo','Natural / Raw']},
     'Custom Keychain':{size:['Standard — about 2–3"'],fin:['Not sure — advise me','Natural / Raw','Stain + Seal']},
-    'Address Plaque':{wood:['Cedar','Not sure — advise me','Maple','Walnut'],fin:['Not sure — advise me','Match my photo','Outdoor Weather Seal','Painted','Stain + Seal']},
+    'Address Plaque':{wood:['Cedar','Not sure — advise me','Maple','Walnut'],fin:['Not sure — advise me','Match my photo','Outdoor Weather Seal','Stain + Seal']},
     'Bottle Opener / Cap Catcher':{wood:['Maple','Walnut','Not sure — advise me'],size:['Standard — about 12"×6"','Custom — up to 24" max (add size in notes)']}
   };
   function fill(id,list){var el=document.getElementById(id);if(!el)return;var cur=el.value;el.innerHTML=list.map(function(o){return '<option>'+o+'</option>';}).join('');if(list.indexOf(cur)>=0)el.value=cur;}

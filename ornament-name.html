@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Custom Name Ornament Builder · Laser-Cut Christmas Ornaments | SieCraft Orlando</title>
-<meta name="description" content="Design a personalized name ornament live: type a name, pick a font and color, and see exactly what we'll cut. Laser-cut from basswood plywood in Orlando, FL. Free local pickup or US shipping.">
+<meta name="description" content="Design a personalized name ornament live: type a name, pick a font, and see exactly what we'll cut. Laser-cut from basswood plywood in Orlando, FL. Free local pickup or US shipping.">
 <link rel="canonical" href="https://siecraft.com/ornament-name">
 <meta property="og:title" content="Design your name ornament · SieCraft">
-<meta property="og:description" content="Type a name, pick a font and color, and see exactly what we'll cut. Laser-cut in Orlando.">
+<meta property="og:description" content="Type a name, pick a font, and see exactly what we'll cut. Laser-cut in Orlando.">
 <meta property="og:image" content="https://siecraft.com/og-image-v2.png">
 <meta name="theme-color" content="#080808">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,7 +184,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
 <main class="wrap">
   <div class="kicker"><i></i> Live laser preview · <a href="/ornaments" style="color:inherit">All ornaments</a></div>
   <h1><span>Their name.</span><br>On the tree.</h1>
-  <p class="lede">Type a name, pick a font and color. The preview is the exact shape our laser will cut, hanging loop included, so what you see is what you get. Laser-cut in Orlando, FL.</p>
+  <p class="lede">Type a name, pick a font. The preview is the exact shape our laser will cut, hanging loop included, so what you see is what you get. Laser-cut in Orlando, FL.</p>
 
   <div class="grid">
     <div class="stage-wrap">
@@ -326,6 +326,7 @@ function buildControls(){
   $('#woods').innerHTML=NS.woods.map(w=>`<button data-m="${w.id}">${esc(w.label)}<small>${w.add?'+$'+w.add:esc(w.note||'')}</small></button>`).join('');
   $('#woods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.wood=b.dataset.m;render()});
   $('#fins').innerHTML=NS.finishes.map(f=>`<button data-c="${f.id}" class="${f.id==='natural'?'natural':''}" style="${f.id==='natural'?'':'background:'+f.hex}" aria-label="${esc(f.label)}" title="${esc(f.label)}"></button>`).join('');
+  if(NS.finishes.length<2){const st_=$('#fins').closest('.step');if(st_)st_.hidden=true}
   $('#name').addEventListener('input',e=>{st.text=e.target.value.slice(0,NS.maxChars||16);syncNames();render();go(true)});
 
   $('#fonts').addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(!b)return;const f=NS.fonts.find(x=>x.id===b.dataset.f);st.font=f.id;st.bar=!!f.bar;render();go()});
