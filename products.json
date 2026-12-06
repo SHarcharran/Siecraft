@@ -182,38 +182,44 @@
       {
         "id": "white",
         "label": "White",
-        "hex": "#f3f0e8",
-        "paint": true
+        "hex": "#f4f2ec",
+        "paint": true,
+        "paintToBuy": "DecoArt Americana Snow (Titanium) White"
       },
       {
         "id": "black",
         "label": "Black",
-        "hex": "#1c1c1e",
-        "paint": true
+        "hex": "#1b1b1b",
+        "paint": true,
+        "paintToBuy": "DecoArt Americana Lamp (Ebony) Black"
       },
       {
         "id": "sage",
         "label": "Sage",
-        "hex": "#9aae8a",
-        "paint": true
+        "hex": "#a9bfa4",
+        "paint": true,
+        "paintToBuy": "DecoArt Americana Sage Mint"
       },
       {
         "id": "navy",
         "label": "Navy",
-        "hex": "#203a5c",
-        "paint": true
+        "hex": "#1f2f4f",
+        "paint": true,
+        "paintToBuy": "DecoArt Americana Navy Blue"
       },
       {
         "id": "blush",
         "label": "Blush",
-        "hex": "#e6b3ab",
-        "paint": true
+        "hex": "#e8b9b0",
+        "paint": true,
+        "paintToBuy": "DecoArt Americana Baby Blush"
       },
       {
         "id": "gold",
-        "label": "Gold",
-        "hex": "#c7a046",
-        "paint": true
+        "label": "Metallic gold",
+        "hex": "#c9a24a",
+        "paint": true,
+        "paintToBuy": "FolkArt Metallic Pure Gold"
       }
     ],
     "fonts": [
@@ -330,26 +336,30 @@
       {
         "id": "white",
         "label": "Snow white",
-        "hex": "#f3f0e8",
-        "paint": true
+        "hex": "#f4f2ec",
+        "paint": true,
+        "paintToBuy": "DecoArt Americana Snow (Titanium) White"
       },
       {
         "id": "red",
-        "label": "Christmas red",
-        "hex": "#b3261e",
-        "paint": true
+        "label": "Santa red",
+        "hex": "#b0202a",
+        "paint": true,
+        "paintToBuy": "DecoArt Americana Santa Red"
       },
       {
         "id": "green",
-        "label": "Pine green",
-        "hex": "#2f5d3a",
-        "paint": true
+        "label": "Forest green",
+        "hex": "#24503a",
+        "paint": true,
+        "paintToBuy": "DecoArt Americana Forest Green"
       },
       {
         "id": "gold",
-        "label": "Gold",
-        "hex": "#c7a046",
-        "paint": true
+        "label": "Metallic gold",
+        "hex": "#c9a24a",
+        "paint": true,
+        "paintToBuy": "FolkArt Metallic Pure Gold"
       }
     ],
     "fonts": [
@@ -574,5 +584,6 @@
         "border": true
       }
     ]
-  }
+  },
+  "_paintReadme": "Paint colors are matched to bottles sold at Walmart and Michaels (DecoArt Americana 2oz + FolkArt Metallic Pure Gold). paintToBuy = the exact bottle. Hex values approximate the bottle color."
 }
