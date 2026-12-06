@@ -66,12 +66,12 @@
     },
     {
       "id": "coaster-set",
-      "name": "Engraved Coaster Set (4)",
+      "name": "Engraved Slate Coaster Set (4)",
       "emoji": "☕",
       "category": "Gifts",
-      "price": 24,
+      "price": 35,
       "madeToOrder": true,
-      "description": "Set of 4 wood coasters engraved with a name, initials or short text.",
+      "description": "Set of 4 natural slate coasters, 4\" square, laser-engraved with a name, initials or short text. Felt-backed.",
       "personalize": [
         {
           "key": "text",
@@ -105,7 +105,8 @@
           "max": 30,
           "optional": true
         }
-      ]
+      ],
+      "visible": false
     }
   ],
   "shopOpen": true,

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Family Monogram Builder · Wood &amp; Slate Coasters and Signs | SieCraft Orlando</title>
-<meta name="description" content="Pick one of 54 family monogram designs, type your family name, and choose wood or slate. Laser-engraved coasters and CNC-carved signs, made in Orlando, FL. Free design proof before we cut.">
+<title>Family Monogram Builder · Slate Coasters and Wood Signs | SieCraft Orlando</title>
+<meta name="description" content="Pick one of 54 family monogram designs, type your family name, and choose slate coasters or a wood sign. Laser-engraved coasters and CNC-carved signs, made in Orlando, FL. Free design proof before we cut.">
 <link rel="canonical" href="https://siecraft.com/monogram">
 <meta property="og:title" content="Design your family monogram · SieCraft">
-<meta property="og:description" content="54 designs. Your family name. Wood or slate coasters and signs, made in Orlando.">
+<meta property="og:description" content="54 designs. Your family name. Slate coasters and wood signs, made in Orlando.">
 <meta property="og:image" content="https://siecraft.com/og-image-v2.png">
 <meta name="theme-color" content="#080808">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,7 +148,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
         <div class="hud">
           <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
           <div class="top"><span class="chip" id="hud-tpl">DESIGN 02</span><span class="chip laser" id="hud-mach">LASER</span></div>
-          <div class="bot"><span class="chip" id="hud-mat">WOOD</span><span class="chip" id="hud-size">4" COASTER</span></div>
+          <div class="bot"><span class="chip" id="hud-mat">SLATE</span><span class="chip" id="hud-size">4" COASTER</span></div>
         </div>
       </div>
       <p class="note" id="note">Preview only. Your proof shows the exact layout before anything is cut.</p>
@@ -200,7 +200,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
 <footer>Designs used under a commercial license. Prices include the coasters or sign. Shipping or free Orlando pickup is chosen when you order. Sales tax is added where it applies.</footer>
 
 <div class="buybar"><div class="in">
-  <div class="price" id="price">$10<small id="price-sub">Wood coaster · single</small></div>
+  <div class="price" id="price">$10<small id="price-sub">Slate coaster · single</small></div>
   <button class="go" id="go">Order this design</button>
 </div></div>
 
@@ -237,7 +237,7 @@ const CATS={all:'All',split:'Split',wreath:'Wreath',bless:'Bless & Welcome',flor
 const TAGS={split:'02 03 06 07 08 10 11 13 14 16 17 18 19 20 22 24 25 26 29 31 33 44',wreath:'01 04 05 09 10 15 21 27 28 30 32 34 36 38 39 40 41 42',bless:'01 12 34 37 47 49',floral:'16 42 43 44',people:'17 23 30 52',home:'50 51 52 53 54',frame:'35 45 46 48'};
 const FONTS=[{id:'classic',label:'Classic',css:'700 {s}px "Playfair Display", Georgia, serif',upper:true},{id:'script',label:'Script',css:'{s}px "Great Vibes", cursive',upper:false,scale:1.35},{id:'modern',label:'Modern',css:'700 {s}px Montserrat, Arial, sans-serif',upper:true,track:.08}];
 const PRODUCTS=[
-  {id:'coaster',label:'Coaster',sub:'4"',mats:['wood','slate'],qty:true,machine:'LASER',size:'4" COASTER'},
+  {id:'coaster',label:'Coaster',sub:'4"',mats:['slate'],qty:true,machine:'LASER',size:'4" COASTER'},
   {id:'sign12',label:'Sign 12"',sub:'laser',mats:['wood'],qty:false,machine:'LASER',size:'12" ROUND SIGN',round:true},
   {id:'sign18',label:'Sign 18"',sub:'CNC carved',mats:['wood'],qty:false,machine:'CNC',size:'18" ROUND SIGN',round:true}];
 const MATS=[{id:'wood',label:'Wood',sub:'solid hardwood'},{id:'slate',label:'Slate',sub:'natural stone'}];
@@ -247,7 +247,7 @@ const SIGNONLY=TAGS.home.split(' ');
 function okFor(id){return st.prod!=='coaster'||!SIGNONLY.includes(id)}
 function fixPick(){if(st.prod==='coaster'){if(st.cat==='home')st.cat='all';if(!okFor(st.t))st.t='02'}}
 const qs=new URLSearchParams(location.search);
-st={t:/^\d\d$/.test(qs.get('t')||'')?qs.get('t'):'02',name:(qs.get('n')||'Smith').slice(0,16),est:(qs.get('e')||'').replace(/\D/g,'').slice(0,4),font:FONTS.some(f=>f.id===qs.get('f'))?qs.get('f'):'classic',prod:PRODUCTS.some(p=>p.id===qs.get('p'))?qs.get('p'):'coaster',mat:qs.get('m')==='slate'?'slate':'wood',qty:qs.get('q')==='4'?4:1,shape:qs.get('s')==='round'?'round':'square',cat:'all'};
+st={t:/^\d\d$/.test(qs.get('t')||'')?qs.get('t'):'02',name:(qs.get('n')||'Smith').slice(0,16),est:(qs.get('e')||'').replace(/\D/g,'').slice(0,4),font:FONTS.some(f=>f.id===qs.get('f'))?qs.get('f'):'classic',prod:PRODUCTS.some(p=>p.id===qs.get('p'))?qs.get('p'):'coaster',mat:(qs.get('m')==='wood'&&(qs.get('p')||'coaster')!=='coaster')||(qs.get('p')&&qs.get('p')!=='coaster')?'wood':'slate',qty:qs.get('q')==='4'?4:1,shape:qs.get('s')==='round'?'round':'square',cat:'all'};
 
 fetch(IMG+'meta.json').then(r=>r.json()).then(m=>{META=m;m.forEach(x=>BOX[x.id]=x.box);if(!BOX.hasOwnProperty(st.t))st.t='02';fixPick();build();render(true)}).catch(()=>{$('#note').textContent='The designs could not load. Call (321) 364-3719 and we will help you order.'});
 
