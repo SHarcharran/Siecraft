@@ -590,6 +590,10 @@
     "_readme": "Photo ornament builder (ornament-photo.html). Quote/proof flow only, no Buy Now. Templates = blank shaded ornament PNGs (R=burn, G=cut edge, A=shape) from Claude's ornament pipeline.",
     "price": 28,
     "ship": 5,
+    "sketch": {
+      "_readme": "Sketch style add-on: builder shows a rough auto-sketch; Steve makes the real line art for the proof.",
+      "add": 8
+    },
     "woods": [
       {
         "id": "bass",
