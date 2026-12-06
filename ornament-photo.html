@@ -141,6 +141,9 @@ h1 span{background:linear-gradient(90deg,#fff,#ffb4b4 60%,var(--red));-webkit-ba
 .go:active{transform:scale(.97)}.go:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 /* modal */
 dialog{border:1px solid var(--border);border-radius:20px;background:#101017;color:var(--text);padding:20px;width:min(520px,94vw);max-height:92vh}
+#crop .cwrap{position:relative;display:flex;justify-content:center;margin:12px 0;touch-action:none;user-select:none}
+#ccv{max-width:100%;max-height:58vh;border-radius:10px;touch-action:none;cursor:move}
+.cropbtn{margin-top:10px;width:100%;background:#16161f;border:1px solid #2a2a3c;color:var(--text);border-radius:12px;padding:11px;font:600 14px var(--sans);cursor:pointer}
 dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 dialog h2{font-family:var(--bebas);font-weight:400;font-size:32px;letter-spacing:.02em}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -221,6 +224,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
         <div class="lab">01 · Your photo <b id="ph-name">None yet</b></div>
         <label class="drop" id="drop"><input type="file" id="file" accept="image/*" hidden><span id="drop-t">📷 Tap to upload a photo</span><small>Family, pet, couple or your home. Clear, well-lit photos engrave best.</small></label>
         <div id="adj" style="display:none">
+          <button type="button" class="cropbtn" id="cropopen">✂️ Crop photo</button>
           <div class="sl"><span>Zoom</span><input type="range" id="zoom" min="0.5" max="3" step="0.01" value="1"></div>
           <div class="sl"><span>Left/right</span><input type="range" id="px" min="-1" max="1" step="0.01" value="0"></div>
           <div class="sl"><span>Up/down</span><input type="range" id="py" min="-1" max="1" step="0.01" value="0"></div>
@@ -265,6 +269,13 @@ footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--dim);fo
   <div class="price" id="price">$–<small id="price-sub">photo ornament · free Orlando pickup</small></div>
   <button class="go" id="go" disabled>Upload a photo</button>
 </div></div>
+<dialog id="crop">
+  <h2>Crop your photo</h2>
+  <p style="font-size:13px;color:var(--muted)">Drag the box to move it. Drag a corner to resize.</p>
+  <div class="seg" id="cropar" style="margin-top:10px"><button data-r="0" class="on">Free</button><button data-r="1">Square</button><button data-r="0.8">Tall</button><button data-r="1.25">Wide</button></div>
+  <div class="cwrap"><canvas id="ccv"></canvas></div>
+  <div class="row"><button type="button" class="ghost" id="creset">Reset</button><button type="button" class="ghost" id="ccancel">Cancel</button><button type="button" class="go" id="capply">Apply crop</button></div>
+</dialog>
 <dialog id="dlg">
   <form id="oform" method="dialog">
     <h2>Order this ornament</h2>
@@ -300,7 +311,7 @@ const FONTS=[{id:'cinzel',label:'Classic',family:'SCCinzel',url:'/fonts/ornament
              {id:'playball',label:'Holiday',family:'SCPlayball',url:'/fonts/namesign/playball.ttf'}];
 const WOODC={bass:[238,214,173],maple:[229,196,148]}, BURN=[86,46,22], EDGE=[150,100,55];
 const TOPDECO={'02':1,'09':1};                 // shapes with a decoration at the top centre
-let OP=null, TPL=null, tplData=null, img=null, imgName='', delivery='pickup';
+let OP=null, TPL=null, tplData=null, img=null, imgOrig=null, cropBox=null, imgName='', delivery='pickup';
 const st={tpl:qs.get('t')||'01',top:qs.get('a')??'Merry Christmas',bot:qs.get('b')??'The Johnsons · 2026',font:qs.get('f')||'cinzel',wood:qs.get('m')||'bass',zoom:1,px:0,py:0,br:0,bs:+(qs.get('s')||1),by:+(qs.get('y')||0),guide:false};
 function msgs(list){$('#msgs').innerHTML=list.map(m=>m.err?`<div class="msg err">${esc(m.err)}</div>`:`<div class="msg info">${esc(m.info)}</div>`).join('')}
 function hud(t,cls){const e=$('#hud-st');e.textContent=t;e.className='chip '+(cls||'')}
@@ -338,6 +349,42 @@ function loadTpl(){
   return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
     tplData=g.getImageData(0,0,im.width,im.height);geom();res()};im.onerror=rej;im.src=TPL.img});
 }
+// ---------- crop ----------
+(function(){
+  const cv=$('#ccv'),g=cv.getContext('2d');let sc=1,box=null,ratio=0,drag=null;
+  const draw=()=>{g.drawImage(imgOrig,0,0,cv.width,cv.height);const [x,y,w,h]=box.map(v=>v*sc);
+    g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,cv.width,y);g.fillRect(0,y+h,cv.width,cv.height-y-h);g.fillRect(0,y,x,h);g.fillRect(x+w,y,cv.width-x-w,h);
+    g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(x,y,w,h);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;
+    for(let k=1;k<3;k++){g.beginPath();g.moveTo(x+w*k/3,y);g.lineTo(x+w*k/3,y+h);g.moveTo(x,y+h*k/3);g.lineTo(x+w,y+h*k/3);g.stroke()}
+    g.fillStyle='#fff';const hs=Math.max(10,cv.width/40);[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].forEach(([a,b])=>g.fillRect(a-hs/2,b-hs/2,hs,hs))};
+  const clamp=()=>{const W=imgOrig.width,H=imgOrig.height,m=Math.max(20,W*0.05);box[2]=Math.max(m,Math.min(W,box[2]));box[3]=Math.max(m,Math.min(H,box[3]));
+    box[0]=Math.max(0,Math.min(W-box[2],box[0]));box[1]=Math.max(0,Math.min(H-box[3],box[1]))};
+  const setRatio=r=>{ratio=r;if(!r)return;const W=imgOrig.width,H=imgOrig.height;const cx=box[0]+box[2]/2,cy=box[1]+box[3]/2;let w=box[2],h=w/r;if(h>H){h=H;w=h*r}if(w>W){w=W;h=w/r}box=[cx-w/2,cy-h/2,w,h];clamp()};
+  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*(cv.width/r.width)/sc,(e.clientY-r.top)*(cv.height/r.height)/sc]};
+  cv.addEventListener('pointerdown',e=>{const [px,py]=pt(e),[x,y,w,h]=box,hit=Math.max(24,imgOrig.width/12);
+    const corner=[[0,0],[1,0],[0,1],[1,1]].find(([a,b])=>Math.abs(px-(x+w*a))<hit&&Math.abs(py-(y+h*b))<hit);
+    drag={mode:corner?'c':(px>x&&px<x+w&&py>y&&py<y+h?'m':null),corner,sx:px,sy:py,b0:box.slice()};if(drag.mode){cv.setPointerCapture(e.pointerId);e.preventDefault()}});
+  cv.addEventListener('pointermove',e=>{if(!drag||!drag.mode)return;const [px,py]=pt(e),dx=px-drag.sx,dy=py-drag.sy,[x,y,w,h]=drag.b0;
+    if(drag.mode==='m')box=[x+dx,y+dy,w,h];
+    else{const [a,b]=drag.corner;const fx=a?x:x+w,fy=b?y:y+h;let nx=a?x+w+dx:x+dx,ny=b?y+h+dy:y+dy;
+      nx=Math.max(0,Math.min(imgOrig.width,nx));ny=Math.max(0,Math.min(imgOrig.height,ny));let nw=Math.abs(nx-fx),nh=Math.abs(ny-fy);
+      if(ratio){if(nw/nh>ratio)nw=nh*ratio;else nh=nw/ratio}
+      box=[a?fx:fx-nw,b?fy:fy-nh,nw,nh]}
+    clamp();draw()});
+  ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>drag=null));
+  $('#cropopen').addEventListener('click',()=>{if(!imgOrig)return;const maxW=Math.min(460,innerWidth*0.86),maxH=innerHeight*0.55;
+    sc=Math.min(maxW/imgOrig.width,maxH/imgOrig.height);cv.width=Math.round(imgOrig.width*sc);cv.height=Math.round(imgOrig.height*sc);
+    box=cropBox?cropBox.slice():[imgOrig.width*0.05,imgOrig.height*0.05,imgOrig.width*0.9,imgOrig.height*0.9];ratio=0;
+    $$('#cropar button').forEach(b=>b.classList.toggle('on',b.dataset.r==='0'));draw();$('#crop').showModal()});
+  $('#cropar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#cropar button').forEach(x=>x.classList.toggle('on',x===b));setRatio(parseFloat(b.dataset.r));draw()});
+  $('#creset').addEventListener('click',()=>{box=[0,0,imgOrig.width,imgOrig.height];ratio=0;$$('#cropar button').forEach(b=>b.classList.toggle('on',b.dataset.r==='0'));draw()});
+  $('#ccancel').addEventListener('click',()=>$('#crop').close());
+  $('#capply').addEventListener('click',()=>{const [x,y,w,h]=box.map(Math.round);
+    if(x<=1&&y<=1&&w>=imgOrig.width-2&&h>=imgOrig.height-2){img=imgOrig;cropBox=null}
+    else{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(imgOrig,x,y,w,h,0,0,w,h);img=c;cropBox=[x,y,w,h]}
+    st.zoom=1;st.px=0;st.py=0;['zoom','px','py'].forEach(k=>$('#'+k).value=st[k]);
+    $('#cropopen').textContent=cropBox?'✂️ Cropped · tap to change':'✂️ Crop photo';$('#crop').close();render()});
+})();
 function trimWhite(im){               // drop plain white/transparent margins so the design can fill the space
   const k=Math.min(1,400/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k));
   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);
@@ -351,8 +398,8 @@ function trimWhite(im){               // drop plain white/transparent margins so
 function loadPhoto(f){
   if(!/^image\//.test(f.type)){msgs([{err:'Please choose a photo (JPG or PNG).'}]);return}
   const url=URL.createObjectURL(f);const im=new Image();
-  im.onload=()=>{img=trimWhite(im);imgName=f.name||'photo';st.zoom=1;st.px=0;st.py=0;st.br=0;['zoom','px','py','br'].forEach(k=>$('#'+k).value=st[k]);
-    $('#adj').style.display='';$('#drop').classList.add('has');$('#drop-t').textContent='✓ Photo added · tap to change';$('#ph-name').textContent=imgName.slice(0,22);msgs([]);render()};
+  im.onload=()=>{imgOrig=trimWhite(im);img=imgOrig;cropBox=null;imgName=f.name||'photo';st.zoom=1;st.px=0;st.py=0;st.br=0;['zoom','px','py','br'].forEach(k=>$('#'+k).value=st[k]);
+    $('#adj').style.display='';$('#cropopen').textContent='✂️ Crop photo';$('#drop').classList.add('has');$('#drop-t').textContent='✓ Photo added · tap to change';$('#ph-name').textContent=imgName.slice(0,22);msgs([]);render()};
   im.onerror=()=>msgs([{err:'That photo could not be opened. iPhone HEIC photos: use "Most Compatible" or send a screenshot.'}]);
   im.src=url;
 }
@@ -442,7 +489,7 @@ function render(){
   hud(img?'READY':'ADD PHOTO',img?'ok':'wait');
   const u=new URL(location.href);u.search=new URLSearchParams({t:st.tpl,a:st.top,b:st.bot,f:st.font,m:st.wood,s:st.bs.toFixed(2),y:st.by.toFixed(2)}).toString();history.replaceState(null,'',u);
 }
-function summary(){return `${TPL.label} shape · top "${st.top.trim()}" · bottom "${st.bot.trim()}" · ${font().label} lettering · ${wood().label} · bottom size ${st.bs.toFixed(2)} pos ${st.by.toFixed(2)} · photo zoom ${st.zoom.toFixed(2)} x ${st.px.toFixed(2)} y ${st.py.toFixed(2)} bright ${st.br.toFixed(2)}`}
+function summary(){return `${TPL.label} shape · top "${st.top.trim()}" · bottom "${st.bot.trim()}" · ${font().label} lettering · ${wood().label} · bottom size ${st.bs.toFixed(2)} pos ${st.by.toFixed(2)} · ${cropBox?'cropped '+cropBox.join(','):'not cropped'} · photo zoom ${st.zoom.toFixed(2)} x ${st.px.toFixed(2)} y ${st.py.toFixed(2)} bright ${st.br.toFixed(2)}`}
 
 // ---------- order ----------
 function openOrder(){$('#osum').innerHTML=`<b>Photo ornament</b><br>${esc(summary())}<br>Price <b>${money(price())}</b> each · free Orlando pickup, or ${money(OP.ship)} shipping<br>We'll email you a proof before cutting.`;$('#oerr').textContent='';$('#dlg').showModal()}
@@ -457,7 +504,7 @@ $('#oform').addEventListener('submit',async e=>{
   if(delivery==='ship'&&!/^\d{5}$/.test(f.zip||'')){$('#oerr').textContent='Enter a 5-digit ZIP code for shipping.';return}
   btn.disabled=true;btn.textContent='Sending…';
   const photos=[];try{photos.push({type:'image/jpeg',data:mockup()})}catch(err){}
-  try{photos.push({type:'image/jpeg',data:jpegOf(img,1600,0.85)})}catch(err){}
+  try{photos.push({type:'image/jpeg',data:jpegOf(imgOrig||img,1600,0.85)})}catch(err){}
   const body={fname:f.fname,lname:f.lname,email:f.email,phone:f.phone,website:f.website,type:'Photo Ornament',material:`1/8in ${wood().short} (laser)`,size:`${TPL.size[0].toFixed(2)} x ${TPL.size[1].toFixed(2)} in (${TPL.label})`,qty:'1',finish:'Natural, engraved',
     delivery,zip:f.zip||'',text:`PHOTO ORNAMENT ${summary()}\nTemplate id ${TPL.id}\nBuilder price: ${money(price())} each + ${money(OP.ship)} shipping or free pickup\nPhoto 1 = preview, photo 2 = customer's original (resized). Send a proof before cutting.\nBuilder link: ${location.href}`,notes:f.notes||'',photos};
   try{const r=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
