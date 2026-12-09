@@ -85,12 +85,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://siecraft.com/blog/christmas-ornaments-orlando</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://siecraft.com/blog/cnc-vs-laser-engraving</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -178,8 +172,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://siecraft.com/ornaments</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://siecraft.com/ornament-name</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://siecraft.com/christmas-line</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://siecraft.com/ornament-monogram</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

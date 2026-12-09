@@ -40,6 +40,56 @@
   ],
   "redirects": [
     {
+      "source": "/ornaments",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ornaments.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ornament-name",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ornament-name.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ornament-monogram",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ornament-monogram.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/christmas-line",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/christmas-line.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/christmas-ornaments-orlando",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/blog-christmas-ornaments-orlando",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
       "source": "/siecraft-website-scroll",
       "destination": "/",
       "permanent": true

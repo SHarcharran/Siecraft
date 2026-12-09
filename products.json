@@ -28,7 +28,7 @@
       "name": "Gifts & Laser Items",
       "emoji": "🎁",
       "from": 8,
-      "summary": "Keychains, coasters, ornaments."
+      "summary": "Keychains, coasters and more."
     }
   ],
   "premade": [
@@ -38,6 +38,7 @@
       "emoji": "🎄",
       "category": "Christmas",
       "price": 18,
+      "visible": false,
       "madeToOrder": true,
       "description": "About 3.5\" wood ornament with a name and year, cut and engraved in Orlando. Ready to hang.",
       "personalize": [
@@ -301,7 +302,7 @@
   },
   "ornamentName": {
     "_readme": "Name cut-out ornament builder (/ornament-name). Laser-cut from 1/8in (3 mm) basswood on the xTool D1 Pro; engine stock 'laser3' (min stroke 0.08in, hanging loop added at the balance point). Fonts limited to ones that pass the strength test without heavy thickening (Nov 28, 2026). Starter prices: Steve to confirm. Wood choice: basswood or maple plywood (both 1/8in xTool); maple adds 'add' dollars. Steve to confirm the maple upcharge.",
-    "visible": true,
+    "visible": false,
     "name": "Name Cut-Out Ornament",
     "maxChars": 12,
     "stock": "laser3",
@@ -377,7 +378,7 @@
   },
   "ornamentMonogram": {
     "_readme": "Monogram ornament builder (/ornament-monogram). 3in round, 1/8in basswood, laser-engraved, cut with a hanging hole. Starter price: Steve to confirm.",
-    "visible": true,
+    "visible": false,
     "name": "Monogram Ornament",
     "diameter": 3,
     "price": 20,
@@ -421,7 +422,7 @@
   },
   "christmasLine": {
     "_readme": "Template ornaments from the SieCraft Christmas Line (command center, Nov 10). Shapes: js/christmas-line-shapes.json (one piece + sheet positions, inches). Customer fills the text; the page fits it into the template's engrave box. Prices from the Christmas Line sheet; Steve to confirm.",
-    "visible": true,
+    "visible": false,
     "ship": 5,
     "templates": [
       {
