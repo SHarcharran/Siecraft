@@ -41,6 +41,11 @@
   "cat": "business"
  },
  {
+  "src": "/img/gallery/pharmasue-sign-delivered.jpg",
+  "caption": "PharmaSue holistic pharmacy sign, delivered",
+  "cat": "business"
+ },
+ {
   "src": "/img/gallery/roxy-pet-memorial.jpg",
   "caption": "Pet memorial plaque with carved portrait",
   "cat": "memorial"
@@ -73,6 +78,11 @@
  {
   "src": "/img/gallery/love-four-legged.jpg",
   "caption": "\"Love is a four legged word\" sign",
+  "cat": "home"
+ },
+ {
+  "src": "/img/gallery/live-laugh-love-cutout.jpg",
+  "caption": "\"Live Laugh Love\" script cut-out, painted purple",
   "cat": "home"
  },
  {
@@ -111,6 +121,21 @@
   "cat": "carved"
  },
  {
+  "src": "/img/gallery/hanuman-carving.jpg",
+  "caption": "Hanuman carving, CNC-cut and hand-finished in black",
+  "cat": "carved"
+ },
+ {
+  "src": "/img/gallery/carved-portrait-cutout.jpg",
+  "caption": "Custom carved portrait cut-out from a photo",
+  "cat": "carved"
+ },
+ {
+  "src": "/img/gallery/carved-portrait-plaque.jpg",
+  "caption": "Carved portrait plaque with custom name line",
+  "cat": "carved"
+ },
+ {
   "src": "/img/gallery/slate-coasters.jpg",
   "caption": "Laser-engraved slate \"Bless This Home\" coasters",
   "cat": "gifts"
@@ -118,6 +143,31 @@
  {
   "src": "/img/gallery/lion-coasters.jpg",
   "caption": "Laser-engraved lion coasters (3D effect)",
+  "cat": "gifts"
+ },
+ {
+  "src": "/img/gallery/family-portrait-slate-coaster.jpg",
+  "caption": "Family portrait laser-engraved on a 4\" slate coaster",
+  "cat": "gifts"
+ },
+ {
+  "src": "/img/gallery/woman-of-faith-slate-coaster.jpg",
+  "caption": "\"Woman of Faith\" Armor of God slate coaster, laser-engraved",
+  "cat": "gifts"
+ },
+ {
+  "src": "/img/gallery/man-of-faith-slate-coaster.jpg",
+  "caption": "\"Man of Faith\" Armor of God slate coaster, laser-engraved",
+  "cat": "gifts"
+ },
+ {
+  "src": "/img/gallery/pet-cat-slate-coaster.jpg",
+  "caption": "Pet cat portrait laser-engraved on slate",
+  "cat": "gifts"
+ },
+ {
+  "src": "/img/gallery/siecraft-logo-slate-coaster.jpg",
+  "caption": "Business logo laser-engraved on a slate coaster",
   "cat": "gifts"
  }
 ]
