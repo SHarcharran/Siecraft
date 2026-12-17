@@ -1362,8 +1362,10 @@ function loadGalleryApp() {
         [].forEach.call(grid.children,function(el){ el.style.display=(c==='all'||el.getAttribute('data-cat')===c)?'':'none'; }); };
     }
     grid.innerHTML = GALLERY.map(function(p,i){
-      return '<button type="button" data-cat="'+escHtml(p.cat||'')+'" title="'+escHtml(p.caption||'')+'" style="aspect-ratio:1;border-radius:10px;overflow:hidden;background:#111;border:1px solid var(--border);cursor:pointer;padding:0;" onclick="openLightboxApp('+i+')">'
-        +'<img src="'+escHtml(p.src)+'" style="width:100%;height:100%;object-fit:cover;" loading="lazy" alt="'+escHtml(p.caption||'SieCraft custom piece')+'"></button>';
+      return '<button type="button" data-cat="'+escHtml(p.cat||'')+'" title="'+escHtml(p.caption||'')+'" style="aspect-ratio:1;border-radius:10px;overflow:hidden;background:#111;border:1px solid var(--border);cursor:pointer;padding:0;position:relative;" onclick="openLightboxApp('+i+')">'
+        +'<img src="'+escHtml(p.src)+'" style="width:100%;height:100%;object-fit:cover;" loading="lazy" alt="'+escHtml(p.caption||'SieCraft custom piece')+'">'
+        +(p.video?'<span aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;"><span style="width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px;">▶</span></span>':'')
+        +'</button>';
     }).join('');
   });
 }
@@ -1374,7 +1376,9 @@ function openLightboxApp(i) {
   var overlay = document.createElement('div');
   overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px;';
   overlay.innerHTML='<button aria-label="Close" style="position:absolute;top:16px;right:16px;background:transparent;border:1px solid #333;color:#b4b4b8;width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:18px;">✕</button>'
-    +'<img src="'+escHtml(photo.src)+'" alt="'+escHtml(photo.caption||'SieCraft custom piece')+'" style="max-width:90vw;max-height:80vh;object-fit:contain;border-radius:8px;">'
+    +(photo.video
+      ?'<video src="'+escHtml(photo.video)+'" poster="'+escHtml(photo.src)+'" controls autoplay muted loop playsinline preload="metadata" aria-label="'+escHtml(photo.caption||'SieCraft custom piece')+'" style="max-width:90vw;max-height:80vh;border-radius:8px;background:#000;"></video>'
+      :'<img src="'+escHtml(photo.src)+'" alt="'+escHtml(photo.caption||'SieCraft custom piece')+'" style="max-width:90vw;max-height:80vh;object-fit:contain;border-radius:8px;">')
     +(photo.caption?'<div style="color:#d4d4d8;font-size:13px;">'+escHtml(photo.caption)+'</div>':'');
   overlay.onclick=function(e){ if(e.target===overlay||e.target.tagName==='BUTTON') overlay.remove(); };
   document.body.appendChild(overlay);
