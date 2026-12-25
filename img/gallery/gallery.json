@@ -16,6 +16,17 @@
   "cat": "home"
  },
  {
+  "src": "/img/gallery/luther-js-lounge-sign-video-poster.jpg",
+  "video": "/img/gallery/luther-js-lounge-sign.mp4",
+  "caption": "Luther J's Lounge sign: CNC-carved cypress, raised white and red lettering on black (video)",
+  "cat": "home"
+ },
+ {
+  "src": "/img/gallery/luther-js-lounge-sign.jpg",
+  "caption": "Luther J's Lounge sign: CNC-carved cypress with gold border, Made in Orlando",
+  "cat": "home"
+ },
+ {
   "src": "/img/gallery/sherrys-trini-flavors-owner.jpg",
   "caption": "Sherry's Trini Flavors restaurant sign, with the owner",
   "cat": "business"
